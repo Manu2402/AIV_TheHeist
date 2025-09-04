@@ -3,16 +3,17 @@ using UnityEngine.AI;
 
 public enum GroundEnemyControllerStatus
 {
-    moving,
-    hittedJump,
-    dying,
-    dead
+    Moving,
+    HittedJump,
+    Dying,
+    Dead
 }
 
 
 public class GroundMovement : MonoBehaviour, IEnemyMovement
 {
     #region PrivateAttributes
+
     protected Rigidbody myRigidbody;
     private CapsuleCollider myCollider;
     private NavMeshAgent navMesh;
@@ -24,13 +25,16 @@ public class GroundMovement : MonoBehaviour, IEnemyMovement
     private GroundEnemyControllerStatus status;
 
     private Animator animator;
+
     #endregion
 
     #region Properties
+
     public Vector3 InputDirection
     {
         get { return inputDirection; }
     }
+
     public float MovementSpeed
     {
         get { return movementSpeed; }
@@ -41,9 +45,11 @@ public class GroundMovement : MonoBehaviour, IEnemyMovement
                 movementSpeed = 0;
                 return;
             }
+
             movementSpeed = value;
         }
     }
+
     public float JumpForce
     {
         get { return jumpForce; }
@@ -54,29 +60,24 @@ public class GroundMovement : MonoBehaviour, IEnemyMovement
                 jumpForce = 0;
                 return;
             }
+
             jumpForce = value;
         }
     }
-    public bool FaceDirection
-    {
-        get;
-        set;
-    }
-    public bool IsStunned
-    {
-        get;
-        set;
-    }
+
+    public bool FaceDirection { get; set; }
+    public bool IsStunned { get; set; }
+
     #endregion
 
     #region Mono
+
     private void Awake()
     {
         myRigidbody = GetComponent<Rigidbody>();
         myCollider = GetComponent<CapsuleCollider>();
         navMesh = GetComponent<NavMeshAgent>();
         animator = GetComponent<Animator>();
-
     }
 
     #endregion
@@ -84,14 +85,15 @@ public class GroundMovement : MonoBehaviour, IEnemyMovement
     #region EnemyMovement
 
     #region Implemented Methods
+
     public void Die()
     {
-        //StopMovement();
         myCollider.enabled = false;
         navMesh.enabled = false;
 
         animator.SetTrigger("Dead");
     }
+
     public void SetFaceDirection(Transform targetTransform)
     {
         Vector3 targetDirection = targetTransform.position - transform.position;
@@ -103,20 +105,21 @@ public class GroundMovement : MonoBehaviour, IEnemyMovement
 
         float damping = 5.0f;
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * damping);
-
     }
+
     public void MoveToTarget(Vector3 target, float speed)
     {
         if (navMesh.isActiveAndEnabled)
         {
             NavMeshHit navMeshHit;
-           // NavMesh.FindClosestEdge(target, out navMeshHit, 1);
             NavMesh.SamplePosition(target, out navMeshHit, 3, 1);
             if (navMeshHit.position == Vector3.positiveInfinity) return;
+            
             navMesh.SetDestination(navMeshHit.position);
             navMesh.speed = speed;
         }
     }
+
     public void StopMovement()
     {
         if (navMesh.isActiveAndEnabled)
@@ -124,10 +127,12 @@ public class GroundMovement : MonoBehaviour, IEnemyMovement
             navMesh.ResetPath();
         }
     }
+
     public Vector3 GetLocation()
     {
         return myCollider.transform.position;
     }
+
     #endregion
 
     #region Not Implemented Methods
@@ -156,6 +161,7 @@ public class GroundMovement : MonoBehaviour, IEnemyMovement
     {
         throw new System.NotImplementedException();
     }
+
     public void SetInputDirection(Vector3 inputDirection)
     {
         throw new System.NotImplementedException();
@@ -175,6 +181,7 @@ public class GroundMovement : MonoBehaviour, IEnemyMovement
     {
         throw new System.NotImplementedException();
     }
+
     public void Teleport(Vector3 position)
     {
         throw new System.NotImplementedException();
@@ -184,9 +191,8 @@ public class GroundMovement : MonoBehaviour, IEnemyMovement
     {
         throw new System.NotImplementedException();
     }
-    #endregion
 
     #endregion
 
-
+    #endregion
 }

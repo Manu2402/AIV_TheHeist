@@ -1,5 +1,3 @@
-
-
 public enum DamageType
 {
     Melee,
@@ -8,6 +6,7 @@ public enum DamageType
     Fire
 }
 
-public interface IDamageble {
+public interface IDamageble
+{
     void TakeDamage(DamageContainer damage);
 }

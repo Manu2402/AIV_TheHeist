@@ -2,21 +2,24 @@ using System;
 using UnityEngine;
 
 [Serializable]
-public class GlobalEventToCast 
+public class GlobalEventToCast
 {
+    [SerializeField] private GlobalEventIndex eventToCast;
 
-    [SerializeField]
-    private GlobalEventIndex eventToCast;
-    public GlobalEventIndex EventToCast {
+    public GlobalEventIndex EventToCast
+    {
         get { return eventToCast; }
     }
-    [SerializeField]
-    private GlobalEventArgs message;
-    public GlobalEventArgs Message {
+
+    [SerializeField] private GlobalEventArgs message;
+
+    public GlobalEventArgs Message
+    {
         get { return message; }
     }
 
-    public GlobalEventToCast (GlobalEventIndex eventToCast, GlobalEventArgs message) {
+    public GlobalEventToCast(GlobalEventIndex eventToCast, GlobalEventArgs message)
+    {
         this.eventToCast = eventToCast;
         this.message = message;
     }

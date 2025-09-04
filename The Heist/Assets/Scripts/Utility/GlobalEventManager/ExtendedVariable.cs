@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
 
-public enum ExtendedVariableType {
+public enum ExtendedVariableType
+{
     Bool,
     Float,
     GameObject,
@@ -13,53 +14,50 @@ public enum ExtendedVariableType {
     Color
 }
 
-
 [Serializable]
 public class ExtendedVariable
 {
-
     #region Field
 
-    [SerializeField]
-    private string variableName;
-    public string VariableName {
+    [SerializeField] private string variableName;
+
+    public string VariableName
+    {
         get { return variableName; }
     }
-    [SerializeField]
-    private ExtendedVariableType type;
-    public ExtendedVariableType Type {
+
+    [SerializeField] private ExtendedVariableType type;
+
+    public ExtendedVariableType Type
+    {
         get { return type; }
     }
-    [SerializeField]
-    private bool boolValue;
-    [SerializeField]
-    private float floatValue;
-    [SerializeField]
-    private GameObject gameObjectValue;
-    [SerializeField]
-    private int intValue;
-    [SerializeField]
-    private uint uIntValue;
-    [SerializeField]
-    private string stringValue;
-    [SerializeField]
-    private Vector2 vector2Value;
-    [SerializeField]
-    private Vector3 vector3Value;
-    [SerializeField]
-    private Color colorValue;
+
+    [SerializeField] private bool boolValue;
+    [SerializeField] private float floatValue;
+    [SerializeField] private GameObject gameObjectValue;
+    [SerializeField] private int intValue;
+    [SerializeField] private uint uIntValue;
+    [SerializeField] private string stringValue;
+    [SerializeField] private Vector2 vector2Value;
+    [SerializeField] private Vector3 vector3Value;
+    [SerializeField] private Color colorValue;
+
     #endregion
 
     #region Methods
 
-    public ExtendedVariable(string variableName, ExtendedVariableType type, object value) {
+    public ExtendedVariable(string variableName, ExtendedVariableType type, object value)
+    {
         this.variableName = variableName;
         this.type = type;
         SetValue(value);
     }
 
-    public object GetValue() {
-        switch (type) {
+    public object GetValue()
+    {
+        switch (type)
+        {
             case ExtendedVariableType.Bool:
                 return boolValue;
             case ExtendedVariableType.Float:
@@ -76,17 +74,17 @@ public class ExtendedVariable
                 return vector3Value;
             case ExtendedVariableType.UInt:
                 return uIntValue;
-             case ExtendedVariableType.Color:
-                 return colorValue;
+            case ExtendedVariableType.Color:
+                return colorValue;
             default:
                 return null;
         }
     }
 
-
-
-    private void SetValue(object value) {
-        switch (type) {
+    private void SetValue(object value)
+    {
+        switch (type)
+        {
             case ExtendedVariableType.Bool:
                 boolValue = (bool)value;
                 break;
@@ -117,10 +115,10 @@ public class ExtendedVariable
         }
     }
 
-
     #endregion
 
-    public static bool StrictEquals(ExtendedVariable a, ExtendedVariable b) {
+    public static bool StrictEquals(ExtendedVariable a, ExtendedVariable b)
+    {
         if (a.Type != b.Type) return false;
         return a.GetValue().Equals(b.GetValue());
     }

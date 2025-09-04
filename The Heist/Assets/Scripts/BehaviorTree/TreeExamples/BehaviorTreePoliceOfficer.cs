@@ -4,30 +4,33 @@ using UnityEngine;
 public class BehaviorTreePoliceOfficer : MonoBehaviour
 {
     #region PrivateAttributes
-
+    
     private BehaviourTree tree;
 
     private IEnemyMovement ownerMovement;
     private EnemyShooter ownerShooter;
-    private WaveMenager waveMenager;
+    private WaveManager waveMenager;
     private GameObject player;
 
     private bool isDead;
     private bool isStunned;
+    
     #endregion
 
     #region SerializeField
 
     [SerializeField] private EnemyVisual enemyVisual;
-    [SerializeField] bool canFollowThePlayer = true;
     [SerializeField] float maxDistanceToShoot = 20;
     [SerializeField] float minDistanceToFollow = 3f;
     [SerializeField] float speed = 5;
     [SerializeField] Transform gunTransform;
+    
     #endregion
 
     #region Properties
+    
     public bool IsStunned { get { return isStunned; } set { isStunned = value; } }
+    
     #endregion
 
     #region Mono
@@ -35,7 +38,6 @@ public class BehaviorTreePoliceOfficer : MonoBehaviour
     private void Awake()
     {
         maxDistanceToShoot = Random.Range(8f, 16f);
-
     }
 
     void Start()
@@ -43,7 +45,7 @@ public class BehaviorTreePoliceOfficer : MonoBehaviour
         ownerMovement = GetComponent<EnemyComponent>().GetEnemyMovement();
         ownerShooter = GetComponent<EnemyShooter>();
 
-        waveMenager = GameObject.FindObjectOfType<WaveMenager>();
+        waveMenager = GameObject.FindObjectOfType<WaveManager>();
 
         player = GameObject.Find("Player");
 
@@ -68,7 +70,6 @@ public class BehaviorTreePoliceOfficer : MonoBehaviour
         selector.AddChild(Follow);
 
         tree.AddChild(selector);
-
     }
 
     private void FixedUpdate()
@@ -80,6 +81,7 @@ public class BehaviorTreePoliceOfficer : MonoBehaviour
     #endregion
 
     #region Condition
+    
     bool CanFollow()
     {
         if (tree.currentState == BehaviourState.RELOADING || tree.currentState == BehaviourState.IDLE) return false;
@@ -91,14 +93,15 @@ public class BehaviorTreePoliceOfficer : MonoBehaviour
     bool CanStun()
     {
         if (isStunned) return true;
-
         if (tree.currentState == BehaviourState.STUNNED) enemyVisual.SetAnimatorParameter("Stunned", false);
 
         return false;
     }
+    
     #endregion
 
     #region AnimationEvent
+    
     public void EndAnimationReload(string empty)
     {
         tree.currentState = BehaviourState.END;
@@ -110,20 +113,23 @@ public class BehaviorTreePoliceOfficer : MonoBehaviour
         isDead = true;
         waveMenager.EnemyDied();
         ownerMovement.Die();
-
     }
+    
     #endregion
 
     #region Coroutine
+    
     public void StartStunCoroutine(float time)
     {
         StartCoroutine(EnemyStunned(time));
     }
+    
     IEnumerator EnemyStunned(float time)
     {
         IsStunned = true;
         yield return new WaitForSeconds(time);
         IsStunned = false;
     }
+    
     #endregion
 }

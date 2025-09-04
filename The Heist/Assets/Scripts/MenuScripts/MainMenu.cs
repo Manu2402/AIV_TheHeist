@@ -10,31 +10,23 @@ public class MainMenu : MonoBehaviour
 {
     private const int savingTime = 2;
 
-    [SerializeField]
-    private CinemachineVirtualCamera settingsCamera;
-    [SerializeField]
-    private CinemachineVirtualCamera cameraBase;
-    [SerializeField]
-    private TMP_Text volumeTextValue;
-    [SerializeField]
-    private Slider volumeSlider;
-    [SerializeField]
-    private GameObject confirmationPrompt;
+    [SerializeField] private CinemachineVirtualCamera settingsCamera;
+    [SerializeField] private CinemachineVirtualCamera cameraBase;
+    [SerializeField] private TMP_Text volumeTextValue;
+    [SerializeField] private Slider volumeSlider;
+    [SerializeField] private GameObject confirmationPrompt;
 
-    //Graphic Settings
+    // Graphic Settings.
     private int _qualityLevel;
     private bool _isFullScreen;
 
-    //resolution Dropdown
-    [SerializeField]
-    private TMP_Dropdown resolutionDropdown;
+    // Resolution Dropdown.
+    [SerializeField] private TMP_Dropdown resolutionDropdown;
 
     private Resolution[] resolutions;
 
-    [SerializeField]
-    private TMP_Dropdown qualityDropdown;
-    [SerializeField] 
-    private Toggle toggle;
+    [SerializeField] private TMP_Dropdown qualityDropdown;
+    [SerializeField] private Toggle toggle;
 
     private void Start()
     {
@@ -107,7 +99,7 @@ public class MainMenu : MonoBehaviour
         SetVolume(PlayerPrefs.GetFloat("mastersettings"));
         SetQuality(PlayerPrefs.GetInt("masterquality"));
         SetFullScreen(PlayerPrefs.GetInt("FullScreen") != 0);
-        
+
         toggle.isOn = _isFullScreen;
     }
 
@@ -128,5 +120,4 @@ public class MainMenu : MonoBehaviour
         _qualityLevel = qualityIndex;
         qualityDropdown.value = _qualityLevel;
     }
-    
 }

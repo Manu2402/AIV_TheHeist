@@ -1,7 +1,5 @@
-
 using System.Collections.Generic;
 using System.Linq;
-
 
 public class RandomSelector : PrioritySelector
 {
@@ -9,4 +7,3 @@ public class RandomSelector : PrioritySelector
 
     public RandomSelector(string name, int priority = 0) : base(name, priority) { }
 }
-

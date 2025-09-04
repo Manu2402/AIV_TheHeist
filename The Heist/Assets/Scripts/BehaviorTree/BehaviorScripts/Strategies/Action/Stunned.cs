@@ -11,10 +11,9 @@ public class Stunned : IStrategy
 
     private EnemyVisual animator;
 
-    public Stunned(EnemyVisual visual, IEnemyMovement owner = null) 
+    public Stunned(EnemyVisual visual, IEnemyMovement owner = null)
     {
-        if (owner != null)
-            this.owner = owner;
+        if (owner != null) this.owner = owner;
         this.animator = visual;
     }
 
@@ -26,13 +25,11 @@ public class Stunned : IStrategy
         if (owner != null)
         {
             owner.StopMovement();
-            //animator.SetBool("Stunned", true);
             animator.SetAnimatorParameter("Stunned", true);
-
         }
-        Debug.Log("Stunned"); 
+
+        Debug.Log("Stunned");
 
         return Node.Status.Success;
     }
-
 }

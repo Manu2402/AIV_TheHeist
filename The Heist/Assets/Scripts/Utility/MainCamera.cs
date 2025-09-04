@@ -6,7 +6,7 @@ public class MainCamera : MonoBehaviour
 {
     private void Awake()
     {
-        if(GameObject.Find("MainCamera") != null && GameObject.Find("MainCamera") != gameObject)
+        if (GameObject.Find("MainCamera") != null && GameObject.Find("MainCamera") != gameObject)
         {
             Destroy(gameObject);
         }

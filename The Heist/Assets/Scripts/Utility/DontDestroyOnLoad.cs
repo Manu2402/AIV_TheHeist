@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class DontDestroyOnLoad : MonoBehaviour
 {
-    
     private static DontDestroyOnLoad instance;
+
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -11,9 +11,9 @@ public class DontDestroyOnLoad : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+
         instance = this;
 
         DontDestroyOnLoad(this.gameObject);
-
     }
 }

@@ -5,8 +5,5 @@ using UnityEngine;
 
 public class CanFollowThePlayer : Condition
 {
-    public CanFollowThePlayer(Func<bool> predicate) : base(predicate)
-    {
-
-    }
+    public CanFollowThePlayer(Func<bool> predicate) : base(predicate) { }
 }

@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class WeaponShop : MonoBehaviour
 {
-
     private GameObject lastFirstWeaponSold;
     private GameObject lastSecondWeaponSold;
     private GameObject lastGrenadeSold;
@@ -18,7 +17,6 @@ public class WeaponShop : MonoBehaviour
         ItemData item = itemSold.GetComponent<Item>().ItemData;
         if (item == null) return;
 
-
         if (item.GetType() == typeof(FirstWeaponData))
         {
             itemSold.SetActive(false);
@@ -26,6 +24,7 @@ public class WeaponShop : MonoBehaviour
             {
                 lastFirstWeaponSold.SetActive(true);
             }
+
             lastFirstWeaponSold = itemSold;
         }
         else if (item.GetType() == typeof(SecondWeaponData))
@@ -35,18 +34,18 @@ public class WeaponShop : MonoBehaviour
             {
                 lastSecondWeaponSold.SetActive(true);
             }
+
             lastSecondWeaponSold = itemSold;
         }
-        else if(item.GetType() == typeof(ThrowableData))
+        else if (item.GetType() == typeof(ThrowableData))
         {
             itemSold.SetActive(false);
             if (lastGrenadeSold != null)
             {
                 lastGrenadeSold.SetActive(true);
             }
+
             lastGrenadeSold = itemSold;
         }
     }
 }
-
-

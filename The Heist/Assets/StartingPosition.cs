@@ -7,13 +7,11 @@ using System;
 
 public class StartingPosition : MonoBehaviour
 {
-    private void Awake()
-    {
-    }
     void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
+    
     private void OnDisable()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
@@ -24,6 +22,5 @@ public class StartingPosition : MonoBehaviour
         Player.Player.Get().transform.position = transform.position;
         Player.Player.Get().transform.rotation = transform.rotation;
     }
-
     
 }

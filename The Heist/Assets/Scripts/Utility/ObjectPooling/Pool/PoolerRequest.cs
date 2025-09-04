@@ -5,8 +5,7 @@ using UnityEngine;
 
 public class PoolerRequest : MonoBehaviour
 {
-    [SerializeField] 
-    private PoolData data;
+    [SerializeField] private PoolData data;
 
     private void Awake()
     {

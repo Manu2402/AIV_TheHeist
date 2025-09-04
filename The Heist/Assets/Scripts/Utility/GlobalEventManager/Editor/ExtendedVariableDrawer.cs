@@ -6,7 +6,6 @@ using UnityEngine;
 [CustomPropertyDrawer(typeof(ExtendedVariable))]
 public class ExtendedVariableDrawer : PropertyDrawer
 {
-
     private const string valueFieldNodeName = "valueField";
     private const string nameValueString = "variableName";
     private const string typeValueString = "type";
@@ -19,8 +18,8 @@ public class ExtendedVariableDrawer : PropertyDrawer
     private const string vector2ValueString = "vector2Value";
     private const string vector3ValueString = "vector3Value";
 
-    public override VisualElement CreatePropertyGUI(SerializedProperty property) {
-
+    public override VisualElement CreatePropertyGUI(SerializedProperty property)
+    {
         var container = new VisualElement();
 
         SerializedProperty nameProperty = property.FindPropertyRelative(nameValueString);
@@ -33,7 +32,8 @@ public class ExtendedVariableDrawer : PropertyDrawer
         container.Add(namePropertyField);
         container.Add(variableTypeField);
         container.Add(GetCorrectElemen(container, variableType, property));
-        variableTypeField.RegisterValueChangeCallback((evt) => {
+        variableTypeField.RegisterValueChangeCallback((evt) =>
+        {
             container.Add(GetCorrectElemen(
                 container,
                 (ExtendedVariableType)evt.changedProperty.enumValueIndex,
@@ -41,18 +41,20 @@ public class ExtendedVariableDrawer : PropertyDrawer
         });
 
         return container;
-
     }
 
-    private BindableElement GetCorrectElemen (VisualElement container, ExtendedVariableType type, SerializedProperty property) {
+    private BindableElement GetCorrectElemen(VisualElement container, ExtendedVariableType type, SerializedProperty property)
+    {
         var existingField = container.Q(valueFieldNodeName);
-        if (existingField != null) {
+        if (existingField != null)
+        {
             container.Remove(existingField);
         }
 
         BindableElement createdElement = null;
 
-        switch (type) {
+        switch (type)
+        {
             case ExtendedVariableType.Bool:
                 createdElement = new Toggle(boolValueString);
                 createdElement.BindProperty(property.FindPropertyRelative(boolValueString));
@@ -87,9 +89,7 @@ public class ExtendedVariableDrawer : PropertyDrawer
                 break;
         }
 
-
         createdElement.name = valueFieldNodeName;
         return createdElement;
     }
-
 }

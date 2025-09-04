@@ -3,7 +3,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-
 enum Scenes
 {
     LobbyScene,
@@ -14,15 +13,15 @@ enum Scenes
 
 public class ChangeScene : MonoBehaviour
 {
-    [SerializeField]
-    private Scenes scene = new Scenes();
+    [SerializeField] private Scenes scene = new Scenes();
 
     private bool changeSceneStarter = false;
-    
+
     private Coroutine changeSceneCoroutine;
     private string sceneToLoad;
 
-    public bool ChangeSceneStarter{
+    public bool ChangeSceneStarter
+    {
         get { return changeSceneStarter; }
         set
         {
@@ -31,11 +30,10 @@ public class ChangeScene : MonoBehaviour
             {
                 if (changeSceneCoroutine != null) return;
                 ChooseScene(scene);
+                
                 if (sceneToLoad == null) return;
-                //changeSceneCoroutine = StartCoroutine(ChangeSceneCoroutine());
                 SceneManager.LoadScene(sceneToLoad);
             }
-           
         }
     }
 
@@ -43,24 +41,18 @@ public class ChangeScene : MonoBehaviour
     {
         switch (choosedScene)
         {
-            case Scenes.LobbyScene: sceneToLoad = "LobbyScene";
-                break;            
-            case Scenes.EasyLevel: sceneToLoad = "EasyLevel";
-                break;            
-            case Scenes.MediumLevel: sceneToLoad = "MediumLevel";
-                break;            
-            case Scenes.HardLevel: sceneToLoad = "HardLevel";
+            case Scenes.LobbyScene:
+                sceneToLoad = "LobbyScene";
+                break;
+            case Scenes.EasyLevel:
+                sceneToLoad = "EasyLevel";
+                break;
+            case Scenes.MediumLevel:
+                sceneToLoad = "MediumLevel";
+                break;
+            case Scenes.HardLevel:
+                sceneToLoad = "HardLevel";
                 break;
         }
     }
-
-    //private IEnumerator ChangeSceneCoroutine()
-    //{
-    //    var loadScene = SceneManager.LoadSceneAsync(sceneToLoad);
-    //    while (!loadScene.isDone)
-    //    {
-    //        yield return new WaitForEndOfFrame();
-    //    }
-
-    //}
 }

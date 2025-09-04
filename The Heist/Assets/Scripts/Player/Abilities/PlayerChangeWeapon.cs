@@ -6,7 +6,8 @@ namespace Player
     {
         private const string riflePullOutAnimatorParameter = "Rifle Pull Out";
 
-        private bool canChangeWeapon // Brutta roba
+        // Bleh.
+        private bool canChangeWeapon
         {
             get { return playerController.CanChangeWeapon; }
             set { playerController.CanChangeWeapon = value; }
@@ -15,6 +16,7 @@ namespace Player
         private int lastWeaponSlotChanged;
 
         #region Mono
+        
         private void OnEnable()
         {
             InputManager.Player.ChangeWeapon.performed += OnChangeWeaponPerformed;
@@ -36,9 +38,11 @@ namespace Player
             playerController.OnAimStarted += OnAimStarted;
             playerController.OnAimEnded += OnAimEnded;
         }
+        
         #endregion
 
         #region Callbacks
+        
         private void OnGroundLanded()
         {
             canChangeWeapon = true;
@@ -58,9 +62,11 @@ namespace Player
         {
             isPrevented = true;
         }
+        
         #endregion
 
         #region PrivateMethods
+        
         private void OnChangeWeaponPerformed(InputAction.CallbackContext context)
         {
             if (!CanChangeWeapon()) return;
@@ -103,9 +109,11 @@ namespace Player
         {
             return !isPrevented && canChangeWeapon;
         }
+        
         #endregion
 
         #region PublicMethods
+        
         public override void OnInputDisabled()
         {
             isPrevented = true;
@@ -117,6 +125,7 @@ namespace Player
         }
 
         public override void StopAbility() { }
+        
         #endregion
     }
 }

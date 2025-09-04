@@ -3,22 +3,21 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New Inventory", menuName = "Inventory System/Inventories")]
 public class InventoryData : ScriptableObject
 {
-    [SerializeField]
-    private InventorySlot[] inventoryObjects;
-    [SerializeField]
-    private int maxSlotNumber;
+    [SerializeField] private InventorySlot[] inventoryObjects;
+    [SerializeField] private int maxSlotNumber;
 
-    public int SlotsNumber { get { return maxSlotNumber; } }
-    public InventorySlot[] InventorySlots { get { return inventoryObjects; } }
+    public int SlotsNumber
+    {
+        get { return maxSlotNumber; }
+    }
 
-    //private void Awake()
-    //{
-    //    inventoryObjects = new InventorySlot[maxSlotNumber];
-    //}
+    public InventorySlot[] InventorySlots
+    {
+        get { return inventoryObjects; }
+    }
 
     public void AddItem(ItemData item, int amount)
     {
-
         if (inventoryObjects[(int)item.ItemType].ItemData == item)
         {
             inventoryObjects[(int)item.ItemType].AddAmount(amount);
@@ -38,7 +37,6 @@ public class InventoryData : ScriptableObject
                 break;
             default: return;
         }
-
     }
 
     private void ChangeItem(ItemData item, int amount, int index)
@@ -61,9 +59,8 @@ public class InventoryData : ScriptableObject
             {
                 return i;
             }
-
         }
+
         return -1;
     }
-
 }

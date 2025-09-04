@@ -4,11 +4,9 @@ public class FollowTarget : IStrategy
 {
     private IEnemyMovement owner;
 
-
     private Vector3 target;
     private Transform targetTransform;
     private float speed;
-    private float scatterRadius = 1;
     private EnemyVisual animator;
 
     BehaviourState state = BehaviourState.MOVING;
@@ -23,6 +21,7 @@ public class FollowTarget : IStrategy
         this.animator = visual;
         this.everyframe = everyFrame;
     }
+
     public FollowTarget(IEnemyMovement owner, Transform target, float speed, EnemyVisual visual, bool everyFrame)
     {
         this.owner = owner;
@@ -32,7 +31,6 @@ public class FollowTarget : IStrategy
         this.everyframe = everyFrame;
     }
 
-
     public Node.Status Process(ref BehaviourState currentState)
     {
         if (!everyframe)
@@ -40,25 +38,18 @@ public class FollowTarget : IStrategy
             if (currentState == BehaviourState.MOVING) return Node.Status.Success;
         }
 
-        //if (owner != null)
-        // {
         if (target != Vector3.zero)
         {
             owner.MoveToTarget(target, speed);
         }
         else
         {
-            //Vector3 randomOffset = Random.insideUnitCircle * scatterRadius;
-            owner.MoveToTarget(targetTransform.position, speed);// + randomOffset, speed);
+            owner.MoveToTarget(targetTransform.position, speed);
         }
-        //if(animator) 
-        //animator.SetBool("CanShoot", false);
+
         animator.SetAnimatorParameter("CanShoot", false);
         currentState = state;
-        // }
-
-        //Debug.Log("FollowPlayer");
+        
         return Node.Status.Success;
     }
-
 }

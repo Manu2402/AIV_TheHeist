@@ -8,17 +8,16 @@ namespace Player
         private const float moveThreshold = 0.05f;
 
         #region SerializeField
-        [SerializeField]
-        private float walkSpeed;
-        [SerializeField]
-        private float runSpeed;
-        [SerializeField]
-        private float rotationSpeed;
-        [SerializeField]
-        private Transform playerMesh;
+
+        [SerializeField] private float walkSpeed;
+        [SerializeField] private float runSpeed;
+        [SerializeField] private float rotationSpeed;
+        [SerializeField] private Transform playerMesh;
+
         #endregion
 
         #region InternalMembers
+
         protected InputAction moveAction;
         protected InputAction runAction;
 
@@ -28,9 +27,11 @@ namespace Player
         protected bool wasRunning;
 
         protected bool runKeyPressed;
+
         #endregion
 
         #region Mono
+
         private void OnEnable()
         {
             moveAction = InputManager.Player.Move;
@@ -59,9 +60,11 @@ namespace Player
             Move();
             HandleEvents();
         }
+
         #endregion
 
         #region PublicMethods
+
         public override void OnInputDisabled()
         {
             isPrevented = true;
@@ -78,9 +81,11 @@ namespace Player
         {
             SetSpeed(Vector3.zero);
         }
+
         #endregion
 
         #region InternalMethods
+
         private void SetSpeed(Vector3 speed)
         {
             Vector3 currentVelocity = playerController.GetVelocity();
@@ -160,6 +165,7 @@ namespace Player
         {
             runKeyPressed = value;
         }
+
         #endregion
     }
 }

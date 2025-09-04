@@ -7,9 +7,8 @@ namespace Player
     public class Player : MonoBehaviour
     {
         private static Player player;
-        [SerializeField]
-        private Transform startingPoint;
-        
+        [SerializeField] private Transform startingPoint;
+
         public static Player Get()
         {
             if (player != null) return player;
@@ -18,6 +17,7 @@ namespace Player
         }
 
         #region Mono
+
         private void Awake()
         {
             if (player != null && player != this)
@@ -25,6 +25,7 @@ namespace Player
                 Destroy(gameObject);
                 return;
             }
+
             player = this;
 
             DontDestroyOnLoad(gameObject);
@@ -41,8 +42,10 @@ namespace Player
             if (GameObject.Find("PlayerStartingPosition") == null) return;
             Debug.Log("Scene loaded player");
             gameObject.SetActive(false);
+            
             transform.position = GameObject.Find("PlayerStartingPosition").transform.position;
             transform.rotation = GameObject.Find("PlayerStartingPosition").transform.rotation;
+            
             gameObject.SetActive(true);
         }
 
@@ -50,6 +53,7 @@ namespace Player
         {
             if (player != this) return;
         }
+
         #endregion
     }
 }

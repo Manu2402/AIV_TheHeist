@@ -3,13 +3,11 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.XR;
 
-public class SoundMenager : MonoBehaviour
+public class SoundManager : MonoBehaviour
 {
-    public static SoundMenager instance;
+    public static SoundManager instance;
 
-    [SerializeField]
-    private AudioSource soundFXObject;
-
+    [SerializeField] private AudioSource soundFXObject;
     private AudioSource currentBackGroundAudioSource;
 
     private void Awake()
@@ -21,18 +19,15 @@ public class SoundMenager : MonoBehaviour
     }
 
     #region PublicMethods
+
     public void PlaySoundFXClip(AudioClip audioClip, Transform spawnTransform, float volume)
     {
         AudioSource audioSource = Instantiate(soundFXObject, spawnTransform.position, Quaternion.identity);
-
         audioSource.clip = audioClip;
-
         audioSource.volume = volume;
-
         audioSource.Play();
 
         float clipLength = audioSource.clip.length;
-
         Destroy(audioSource.gameObject, clipLength);
     }
 
@@ -41,19 +36,16 @@ public class SoundMenager : MonoBehaviour
         int rand = Random.Range(0, audioClip.Length);
 
         AudioSource audioSource = Instantiate(soundFXObject, spawnTransform.position, Quaternion.identity);
-
         audioSource.clip = audioClip[rand];
-
         audioSource.volume = volume;
-
         audioSource.Play();
 
         float clipLength = audioSource.clip.length;
-
         Destroy(audioSource.gameObject, clipLength);
     }
 
     #region BackGround Methods
+
     public void PlayBackgroundMusicLoop(AudioClip[] audioClip, Transform spawnTransform, float volume)
     {
         if (audioClip.Count() == 0)
@@ -61,23 +53,23 @@ public class SoundMenager : MonoBehaviour
             Debug.LogWarning("No background music clips found in SoundManager!");
             return;
         }
+
         if (currentBackGroundAudioSource == null)
         {
             currentBackGroundAudioSource = gameObject.AddComponent<AudioSource>();
         }
 
-
-        // Randomly choose a background music clip
+        // Randomly choose a background music clip.
         int randomIndex = Random.Range(0, audioClip.Count());
         AudioClip chosenClip = audioClip[randomIndex];
         AudioSource audioSource = Instantiate(soundFXObject, spawnTransform.position, Quaternion.identity);
 
         currentBackGroundAudioSource.clip = chosenClip;
-        currentBackGroundAudioSource.volume = 1f; // Adjust volume as needed
-        currentBackGroundAudioSource.loop = true;  // Enable looping
+        currentBackGroundAudioSource.volume = 1f; // Adjust volume as needed.
+        currentBackGroundAudioSource.loop = true; // Enable looping.
         currentBackGroundAudioSource.Play();
 
-        // Set up a coroutine to handle seamless looping
+        // Set up a coroutine to handle seamless looping.
         StartCoroutine(HandleBackgroundMusicLoop(audioClip));
     }
 
@@ -85,15 +77,15 @@ public class SoundMenager : MonoBehaviour
     {
         while (true)
         {
-            // Wait for the current clip to finish
+            // Wait for the current clip to finish.
             yield return new WaitForSeconds(currentBackGroundAudioSource.clip.length);
 
-            // Randomly choose a new clip and seamlessly switch
+            // Randomly choose a new clip and seamlessly switch.
             int randomIndex = Random.Range(0, audioClip.Count());
             AudioClip newClip = audioClip[randomIndex];
 
             currentBackGroundAudioSource.clip = newClip;
-            currentBackGroundAudioSource.PlayScheduled(AudioSettings.dspTime); // Seamless transition
+            currentBackGroundAudioSource.PlayScheduled(AudioSettings.dspTime); // Seamless transition.
         }
     }
 
@@ -101,6 +93,7 @@ public class SoundMenager : MonoBehaviour
     {
         currentBackGroundAudioSource.Stop();
     }
+
     #endregion
 
     #endregion

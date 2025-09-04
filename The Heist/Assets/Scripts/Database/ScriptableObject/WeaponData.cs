@@ -9,12 +9,12 @@ public enum ShootType
 
 public class WeaponData : ItemData, IInventoried
 {
-    [SerializeField] private int maxAmmoForMagazine; 
+    [SerializeField] private int maxAmmoForMagazine;
     [SerializeField] private float rateOfFire;
-    [SerializeField] private DamageContainer damageContainer; 
-    [SerializeField] private float randomDirection; 
-    [SerializeField] private ShootType typeOfShoot; 
-    [SerializeField] private float reloadTime; 
+    [SerializeField] private DamageContainer damageContainer;
+    [SerializeField] private float randomDirection;
+    [SerializeField] private ShootType typeOfShoot;
+    [SerializeField] private float reloadTime;
     [SerializeField] private float range;
     [SerializeField] private Texture2D texture;
     [SerializeField] private AudioConfigScriptableObject audioConfig;
@@ -23,30 +23,37 @@ public class WeaponData : ItemData, IInventoried
     {
         get { return maxAmmoForMagazine; }
     }
+
     public float RateOfFire
     {
         get { return rateOfFire; }
     }
+
     public DamageContainer DamageContainer
     {
         get { return damageContainer; }
     }
+
     public float RandomDirection
     {
         get { return randomDirection; }
     }
+
     public ShootType TypeOfShoot
     {
         get { return typeOfShoot; }
     }
+
     public float ReloadTime
     {
         get { return reloadTime; }
     }
-    public float Range 
-    { 
+
+    public float Range
+    {
         get { return range; }
     }
+
     public Texture2D Texture2D
     {
         get { return texture; }
@@ -56,8 +63,4 @@ public class WeaponData : ItemData, IInventoried
     {
         get { return audioConfig; }
     }
-
 }
-
-
-

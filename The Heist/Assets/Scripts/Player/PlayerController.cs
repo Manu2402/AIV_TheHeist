@@ -12,32 +12,30 @@ namespace Player
         private const string hittedParameter = "Hitted";
 
         #region SerializeField
-        [SerializeField]
-        protected Transform playerTransform;
-        [SerializeField]
-        protected Rigidbody playerRigidbody;
-        [SerializeField]
-        protected Collider playerPhysicsCollider;
-        [SerializeField]
-        protected PlayerVisual playerVisual;
-        [SerializeField]
-        protected Transform cameraPositionTransform;
-        [SerializeField]
-        protected HealthModule healthModule;
-        [SerializeField]
-        private Transform boneWeapon;
+
+        [SerializeField] protected Transform playerTransform;
+        [SerializeField] protected Rigidbody playerRigidbody;
+        [SerializeField] protected Collider playerPhysicsCollider;
+        [SerializeField] protected PlayerVisual playerVisual;
+        [SerializeField] protected Transform cameraPositionTransform;
+        [SerializeField] protected HealthModule healthModule;
+        [SerializeField] private Transform boneWeapon;
+
         #endregion
 
         private PlayerAbilityBase[] abilities;
 
         #region PlayerCollision
+
         public bool IsGrounded { get; set; }
 
         public Action OnGroundLanded;
         public Action OnGroundReleased;
+
         #endregion
 
         #region PlayerMovement
+
         public Vector2 ComputedDirection { get; set; }
 
         public Action OnWalkStarted;
@@ -45,9 +43,11 @@ namespace Player
 
         public Action OnRunStarted;
         public Action OnRunEnded;
+
         #endregion
 
         #region PublicProperties
+
         public Transform PlayerTransform
         {
             get { return playerTransform; }
@@ -67,28 +67,39 @@ namespace Player
         {
             get { return boneWeapon; }
         }
+
         #endregion
 
         #region PlayerJump
+
         public bool IsJumping { get; set; }
         public Action JumpStarted;
+
         #endregion
 
         #region PlayerThrowGrenade
+
         public Action<IGrenade> OnThrowGrenade;
+
         #endregion
 
         #region PlayerInteract
+
         public Action OnItemDetected;
         public Action OnItemUndetected;
         public Action<ItemData> OnPickUpItem;
 
-        [SerializeField]
-        private InventoryData inventory;
-        public InventoryData Inventory { get { return inventory; } }
+        [SerializeField] private InventoryData inventory;
+
+        public InventoryData Inventory
+        {
+            get { return inventory; }
+        }
+
         #endregion
 
         #region PlayerAim + PlayerShoot
+
         public bool IsAiming { get; set; }
         public Action OnAimStarted;
         public Action OnAimEnded;
@@ -99,27 +110,33 @@ namespace Player
         void EndReloadAnimation()
         {
             OnReloadEnded.Invoke();
-
         }
 
         public WeaponData CurrentWeaponData { get; set; }
+
         #endregion
 
         #region PlayerChangeWeapon
+
         public Action<WeaponData> OnChangeWeapon;
 
         public bool CanChangeWeapon { get; set; }
+
         public void SetChangeWeaponToTrue()
         {
             CanChangeWeapon = true;
         }
+
         #endregion
 
         #region PlayerCurrency
+
         public Func<int, bool> OnTryToBuyItem;
+
         #endregion
 
         #region Mono
+
         private void Awake()
         {
             abilities = GetComponentsInChildren<PlayerAbilityBase>();
@@ -159,9 +176,11 @@ namespace Player
         {
             playerVisual.SetAnimatorParameter(currentSpeedParameter, GetDistanceSquared(velocityX: playerRigidbody.velocity.x, velocityZ: playerRigidbody.velocity.z));
         }
+
         #endregion
 
-        #region RigidbodyMethods 
+        #region RigidbodyMethods
+
         public Vector3 GetVelocity()
         {
             return playerRigidbody.velocity;
@@ -177,16 +196,20 @@ namespace Player
             SetVelocity(Vector3.zero);
             playerRigidbody.AddForce(impulse, ForceMode.Impulse);
         }
+
         #endregion
 
         #region PublicMethods
+
         public float GetDistanceSquared(float velocityX = 0f, float velocityY = 0f, float velocityZ = 0f)
         {
             return Math.Abs((velocityX * velocityX) + (velocityY + velocityY) + (velocityZ * velocityZ));
         }
+
         #endregion
 
         #region PrivateMethods
+
         private void DisableInput()
         {
             foreach (var ability in abilities)
@@ -206,15 +229,18 @@ namespace Player
         #endregion
 
         #region Interface IDamageble
+
         public void TakeDamage(DamageContainer damage)
         {
             if (healthModule.IsDead) return;
             if (healthModule.CurrentHP <= 0) return;
             InternalTakeDamage(damage);
         }
+
         #endregion
 
         #region HealthModule
+
         public void ResetHealth()
         {
             healthModule.Reset();
@@ -271,6 +297,7 @@ namespace Player
         {
             NotifyHealthUpdatedGlobal();
         }
+
         #endregion
     }
 }

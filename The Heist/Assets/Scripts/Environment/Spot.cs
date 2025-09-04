@@ -6,13 +6,14 @@ public class Spot : MonoBehaviour
 {
     public bool IsFree { get; set; }
 
-    [SerializeField]
+    [SerializeField] 
     private Transform spotPosition;
 
     private void Awake()
     {
         IsFree = true;
     }
+
     public Vector3 SpotPosition()
     {
         return spotPosition.position;

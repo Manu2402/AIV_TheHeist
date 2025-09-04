@@ -1,14 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GenericDamager : MonoBehaviour, IDamager {
-    
-    [SerializeField]
-    private DamageContainer damage;
-    [SerializeField]
-    private List<string> damagebleTags;
+public class GenericDamager : MonoBehaviour, IDamager
+{
+    [SerializeField] private DamageContainer damage;
+    [SerializeField] private List<string> damagebleTags;
 
-    private void OnTriggerStay (Collider other) {
+    private void OnTriggerStay(Collider other)
+    {
         foreach (string tag in damagebleTags)
         {
             if (!other.CompareTag(tag)) continue;
@@ -17,8 +16,5 @@ public class GenericDamager : MonoBehaviour, IDamager {
             damage.SetContactPoint(other.ClosestPoint(transform.position));
             damageble.TakeDamage(damage);
         }
-        
-       
     }
-
 }

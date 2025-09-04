@@ -1,4 +1,3 @@
-
 public class UntilFail : Node
 {
     public UntilFail(string name) : base(name) { }

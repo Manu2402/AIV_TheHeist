@@ -10,6 +10,7 @@ namespace Player
         [SerializeField] protected Animator playerAnimator;
 
         #region AnimatorMethods
+
         public void SetAnimatorParameter(string name)
         {
             playerAnimator.SetTrigger(Animator.StringToHash(name));
@@ -34,6 +35,7 @@ namespace Player
         {
             playerAnimator.speed = timeScale;
         }
+
         #endregion //AnimatorMethods
 
         public bool CheckAnimationInAnimator(string[] animationNames)
@@ -49,8 +51,6 @@ namespace Player
                     }
                 }
             }
-
-            
 
             return true;
         }

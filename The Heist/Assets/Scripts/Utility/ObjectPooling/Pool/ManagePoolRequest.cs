@@ -3,11 +3,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ManagePoolRequest : MonoBehaviour {
-    private void Awake() {
+public class ManagePoolRequest : MonoBehaviour
+{
+    private void Awake()
+    {
         IPoolRequester[] requesters = GetComponentsInChildren<IPoolRequester>(true);
-        foreach (IPoolRequester requester in requesters) {
-            foreach (PoolData data in requester.Datas) {
+        foreach (IPoolRequester requester in requesters)
+        {
+            foreach (PoolData data in requester.Datas)
+            {
                 Pooler.Istance.AddToPool(data);
             }
         }

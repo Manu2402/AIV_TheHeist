@@ -8,8 +8,7 @@ public class PlayerHUD : MonoBehaviour
     private HealthUI healthUI;
     private PlayerWalletHUD playerWalletHUD;
 
-    [SerializeField]
-    private InventoryData playerInventory;
+    [SerializeField] private InventoryData playerInventory;
 
     private void Awake()
     {
@@ -20,6 +19,7 @@ public class PlayerHUD : MonoBehaviour
 
         Init();
     }
+
     private void OnEnable()
     {
         GlobalEventManager.AddListener(GlobalEventIndex.AddItemToInventory, UpdateInventory);
@@ -27,6 +27,7 @@ public class PlayerHUD : MonoBehaviour
         GlobalEventManager.AddListener(GlobalEventIndex.PlayerHealthUpdated, HealthUpdate);
         GlobalEventManager.AddListener(GlobalEventIndex.UpdatePlayerWallet, WalletUpdate);
     }
+
     private void OnDisable()
     {
         GlobalEventManager.RemoveListener(GlobalEventIndex.AddItemToInventory, UpdateInventory);
@@ -34,6 +35,7 @@ public class PlayerHUD : MonoBehaviour
         GlobalEventManager.RemoveListener(GlobalEventIndex.PlayerHealthUpdated, HealthUpdate);
         GlobalEventManager.RemoveListener(GlobalEventIndex.UpdatePlayerWallet, WalletUpdate);
     }
+
     private void Init()
     {
         foreach (var item in playerInventory.InventorySlots)
@@ -51,20 +53,21 @@ public class PlayerHUD : MonoBehaviour
         switch (item.ItemData.ItemType)
         {
             case ItemType.SecondWeapon:
-            inventoryUI.AddToSlotItem((int)SlotType.SecondWeapon, (IInventoried)item.ItemData, item.Quantity);
-            break;
+                inventoryUI.AddToSlotItem((int)SlotType.SecondWeapon, (IInventoried)item.ItemData, item.Quantity);
+                break;
 
             case ItemType.FirstWeapon:
-            inventoryUI.AddToSlotItem((int)SlotType.FirstWeapon, (IInventoried)item.ItemData, item.Quantity);
-            break;
+                inventoryUI.AddToSlotItem((int)SlotType.FirstWeapon, (IInventoried)item.ItemData, item.Quantity);
+                break;
 
             case ItemType.ThrowableWeapon:
-            inventoryUI.AddToSlotItem((int)SlotType.ThrowableWeapon, (IInventoried)item.ItemData, item.Quantity);
-            break;
+                inventoryUI.AddToSlotItem((int)SlotType.ThrowableWeapon, (IInventoried)item.ItemData, item.Quantity);
+                break;
             default:
-            return;
+                return;
         }
     }
+
     private void ShootListener(GlobalEventArgs message)
     {
         GlobalEventArgsFactory.ShootParser(message, out GameObject weapon, out int bulletAmount);
@@ -81,8 +84,8 @@ public class PlayerHUD : MonoBehaviour
         {
             healthUI.MaxHealth = maxHP;
         }
+
         healthUI.CurrentHealth = currentHP;
-        
     }
 
     private void WalletUpdate(GlobalEventArgs message)

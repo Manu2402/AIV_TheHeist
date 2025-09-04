@@ -4,15 +4,13 @@ using UnityEngine;
 
 public class TestGlobalEventToCast : MonoBehaviour
 {
+    [SerializeField] private GlobalEventToCast eventToCast;
 
-    [SerializeField]
-    private GlobalEventToCast eventToCast;
-
-
-    private void OnTriggerEnter2D(Collider2D collision) {
-        if (collision.CompareTag("Player")) {
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+        {
             GlobalEventManager.CastEvent(eventToCast.EventToCast, eventToCast.Message);
         }
     }
-
 }

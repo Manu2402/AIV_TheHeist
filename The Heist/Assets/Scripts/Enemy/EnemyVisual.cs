@@ -6,9 +6,14 @@ public class EnemyVisual : MonoBehaviour
     [SerializeField] protected SkinnedMeshRenderer enemyMainRenderer;
     [SerializeField] protected Animator enemyAnimator;
 
-    public Animator EnemyAnimator { get { return enemyAnimator; } set { enemyAnimator = value; } }
+    public Animator EnemyAnimator
+    {
+        get { return enemyAnimator; }
+        set { enemyAnimator = value; }
+    }
 
     #region AnimatorMethods
+
     public void SetAnimatorParameter(string name)
     {
         enemyAnimator.SetTrigger(Animator.StringToHash(name));
@@ -33,14 +38,17 @@ public class EnemyVisual : MonoBehaviour
     {
         enemyAnimator.speed = timeScale;
     }
+
     #endregion //AnimatorMethods
 
     #region Mono
+
     private void Awake()
     {
         GetMesh();
         enemyAnimator = GetComponent<Animator>();
     }
+
     #endregion
 
     private void GetMesh()
@@ -54,6 +62,7 @@ public class EnemyVisual : MonoBehaviour
                 characterMeshes.Add(meshRenderer);
             }
         }
+
         int randomIndex = Random.Range(0, characterMeshes.Count);
 
         if (characterMeshes.Count > 0)
@@ -61,6 +70,7 @@ public class EnemyVisual : MonoBehaviour
             characterMeshes[randomIndex].enabled = true;
             enemyMainRenderer = characterMeshes[randomIndex];
         }
+
         foreach (SkinnedMeshRenderer meshRenderer in characterMeshes)
         {
             if (meshRenderer != characterMeshes[randomIndex])
@@ -69,6 +79,7 @@ public class EnemyVisual : MonoBehaviour
             }
         }
     }
+
     public bool CheckAnimationInAnimator(string[] animationNames)
     {
         if (!enemyAnimator.IsInTransition(1))
@@ -82,8 +93,7 @@ public class EnemyVisual : MonoBehaviour
                 }
             }
         }
+
         return true;
     }
 }
-
-

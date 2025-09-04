@@ -9,23 +9,19 @@ namespace Player
         private const string reloadStringParameter = "Reload";
 
         #region Variables
-        [SerializeField]
-        private Transform socketShoot;
-        [SerializeField]
-        private TrailRenderer trailRenderer;
+
+        [SerializeField] private Transform socketShoot;
+        [SerializeField] private TrailRenderer trailRenderer;
 
         private AudioConfigScriptableObject AudioConfig;
-
         private AudioSource ShootingAudioSource;
 
+        // Bleh.
         private WeaponData currentWeaponData
         {
             get { return playerController.CurrentWeaponData; }
-            set
-            {
-                playerController.CurrentWeaponData = value;
-            }
-        } // Brutta roba
+            set { playerController.CurrentWeaponData = value; }
+        }
 
         private int currentWeaponIndex;
 
@@ -39,9 +35,11 @@ namespace Player
         private bool hasShot = false;
         private bool hasMultiShot = false;
         private GameObject weaponVisual;
+
         #endregion
 
         #region Mono
+
         private void OnEnable()
         {
             InputManager.Player.Shoot.performed += OnShootPerformed;
@@ -60,27 +58,31 @@ namespace Player
 
         private void FixedUpdate()
         {
-            if (reloadTimer > 0f)   //se il tempo di ricarica non è ancora finito, decremento e ritorno
+            if (reloadTimer > 0f)
             {
                 reloadTimer -= Time.fixedDeltaTime;
                 return;
             }
-            if (fireTime > 0f)      //se il tempo tra uno sparo e l'altro non è ancora finito, decremento e ritorno
+
+            if (fireTime > 0f)
             {
                 fireTime -= Time.fixedDeltaTime;
                 return;
             }
+
             if (!canShoot)
             {
-                canShoot = true;    //altrimenti posso sparare
+                canShoot = true;
             }
 
             if (!hasMultiShot) return;
-            InternalOnShootPerformed(); //se sto sparando con un arma multishot, continuo a sparare
+            InternalOnShootPerformed();
         }
+
         #endregion
 
         #region PrivateMethods
+
         private void OnShootPerformed(InputAction.CallbackContext context)
         {
             InternalOnShootPerformed();
@@ -89,7 +91,7 @@ namespace Player
         private void InternalOnShootPerformed()
         {
             if (currentWeaponData == null) return;
-            //Posso sparare quando sto mirando && ho almeno un proiettile && il cooldown tra un colpo e l'altro è 0
+
             if (CanShoot())
             {
                 Vector3 initialPosition = playerController.CameraPositionTransform.position;
@@ -97,7 +99,7 @@ namespace Player
 
                 Shoot(initialPosition, finalPosition, currentWeaponData.TypeOfShoot);
             }
-            else if (fireTime <= 0f)    //Se invece non posso sparare  il cooldown è 0, allora Faccio il reload
+            else if (fireTime <= 0f)
             {
                 Reload();
             }
@@ -115,15 +117,13 @@ namespace Player
 
         private bool CanShoot()
         {
-            return !isPrevented
-                && currentAmmoInMagazine > 0
-                && canShoot
-                && playerController.IsAiming;
+            return !isPrevented && currentAmmoInMagazine > 0 && canShoot && playerController.IsAiming;
         }
 
         private void ChangeWeapon(WeaponData newWeapon)
         {
             if (currentWeaponData == newWeapon) return;
+
             currentWeaponData = newWeapon;
             currentWeaponIndex = playerController.Inventory.FindWeaponSlot(currentWeaponData);
             ReloadCurrentAmmo();
@@ -131,6 +131,7 @@ namespace Player
             ShootingAudioSource = weaponVisual.GetComponent<AudioSource>();
             AudioConfig = currentWeaponData.AudioConfig;
         }
+
         private void VisualChangeWeapon(WeaponData data)
         {
             Destroy(weaponVisual);
@@ -140,17 +141,17 @@ namespace Player
 
         private void PickUpWeapon(ItemData item)
         {
-            if (!(item is WeaponData) || currentWeaponData == null) return;      //Se non sto raccogliendo un arma (o se non ho niente in mano), ritorno
+            if (!(item is WeaponData) || currentWeaponData == null) return;
             WeaponData newWeapon = item as WeaponData;
             if (newWeapon.ItemType != currentWeaponData.ItemType) return;
-            //continua solo se l'attuale arma è dello stesso tipo di quella raccolta ma non è la stessa arma
             ChangeWeapon(newWeapon);
         }
 
         private void ReloadCurrentAmmo()
         {
             currentAmmoInMagazine = playerController.Inventory.InventorySlots[currentWeaponIndex].Amount >= currentWeaponData.MaxAmmoForMagazine
-                        ? currentWeaponData.MaxAmmoForMagazine : playerController.Inventory.InventorySlots[currentWeaponIndex].Amount;
+                ? currentWeaponData.MaxAmmoForMagazine
+                : playerController.Inventory.InventorySlots[currentWeaponIndex].Amount;
         }
 
 
@@ -158,11 +159,10 @@ namespace Player
         {
             Vector3 contactPoint = Vector3.zero;
 
-            // Questi due vettori andranno sottratti per trovare ufficialmente la direction del bullet.
             if (Physics.Linecast(initialPosition, finalPosition, out RaycastHit hit))
             {
                 contactPoint = hit.point;
-                Debug.DrawLine(socketShoot.position, contactPoint, Color.red, .1f); // SARA' QUESTA LA DIRECTION DEL BULLET!
+                Debug.DrawLine(socketShoot.position, contactPoint, Color.red, .1f);
                 StartCoroutine(SpawnTrail(socketShoot.position, contactPoint));
 
                 IDamageble damageble = hit.collider.gameObject.GetComponent<IDamageble>();
@@ -177,12 +177,11 @@ namespace Player
             }
         }
 
-        private IEnumerator SpawnTrail(Vector3 initialPos, Vector3 targetPosition) // Use GameObject instead of TrailRenderer
+        private IEnumerator SpawnTrail(Vector3 initialPos, Vector3 targetPosition)
         {
-            // Get reference from instantiated object
             TrailRenderer trail = GameObject.Instantiate(trailRenderer, initialPos, Quaternion.identity);
-            float time = 0;
             Vector3 startPosition = trail.transform.position;
+            float time = 0;
 
             while (time < 0.8)
             {
@@ -194,18 +193,18 @@ namespace Player
                 yield return null;
             }
 
-            // Destroy the trail object after its lifetime
             Destroy(trail.gameObject, time);
         }
+
         #endregion
 
         #region ShootTypes
+
         private void ShotgunShot(Vector3 initialPosition, Vector3 finalPosition)
         {
             float randomRange = 2f;
             for (int i = 0; i < 5; i++)
             {
-                // Calculate random spread within the specified angle
                 float randomX = UnityEngine.Random.Range(-randomRange, randomRange);
                 float randomY = UnityEngine.Random.Range(-randomRange, randomRange);
                 float randomZ = UnityEngine.Random.Range(-randomRange, randomRange);
@@ -213,11 +212,10 @@ namespace Player
 
                 Vector3 contactPoint = Vector3.zero;
 
-                // Questi due vettori andranno sottratti per trovare ufficialmente la direction del bullet.
                 if (Physics.Linecast(initialPosition, finalPosition + randDirection, out RaycastHit hit))
                 {
                     contactPoint = hit.point;
-                    Debug.DrawLine(socketShoot.position, contactPoint, Color.red, .1f); // SARA' QUESTA LA DIRECTION DEL BULLET!
+                    Debug.DrawLine(socketShoot.position, contactPoint, Color.red, .1f);
                     StartCoroutine(SpawnTrail(socketShoot.position, contactPoint));
 
                     IDamageble damageble = hit.collider.gameObject.GetComponent<IDamageble>();
@@ -230,13 +228,15 @@ namespace Player
                     Debug.DrawLine(socketShoot.position, finalPosition + randDirection, Color.red, .1f);
                     StartCoroutine(SpawnTrail(socketShoot.position, finalPosition + randDirection));
                 }
-
             }
+
             Reload();
         }
+
         #endregion
 
         #region InputMethods
+
         public override void OnInputDisabled()
         {
             isPrevented = true;
@@ -248,9 +248,11 @@ namespace Player
         }
 
         public override void StopAbility() { }
+
         #endregion
 
         #region IShooter
+
         public void Reload()
         {
             if (currentAmmoInMagazine > 0) return;
@@ -281,28 +283,28 @@ namespace Player
             fireTime = currentWeaponData.RateOfFire;
             currentAmmoInMagazine--;
             AudioConfig.PlayShootingClip(ShootingAudioSource, currentAmmoInMagazine == 1);
-            //To change when shotgun logic is implemented
             GlobalEventManager.CastEvent(GlobalEventIndex.Shoot, GlobalEventArgsFactory.ShootFactory(currentWeaponData.Prefab, 1));
             playerController.Inventory.InventorySlots[currentWeaponIndex].AddAmount(-1);
 
             switch (currentShootType)
             {
                 case ShootType.Single:
-                if (hasShot) return true;
-                ComputeShootRange(initialPosition, finalPosition);
-                break;
+                    if (hasShot) return true;
+                    ComputeShootRange(initialPosition, finalPosition);
+                    break;
                 case ShootType.Multiple:
-                hasMultiShot = true;
-                ComputeShootRange(initialPosition, finalPosition);
-                break;
+                    hasMultiShot = true;
+                    ComputeShootRange(initialPosition, finalPosition);
+                    break;
                 case ShootType.Shotgun:
-                ShotgunShot(initialPosition, finalPosition);
-                break;
+                    ShotgunShot(initialPosition, finalPosition);
+                    break;
                 default: return true;
             }
 
             return true;
         }
+
         #endregion
     }
 }

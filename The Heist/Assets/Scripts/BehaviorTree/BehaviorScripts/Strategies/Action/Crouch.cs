@@ -11,11 +11,9 @@ public class Crouch : IStrategy
 
     private EnemyVisual animator;
 
-    public Crouch(IEnemyMovement owner, EnemyVisual visual) 
+    public Crouch(IEnemyMovement owner, EnemyVisual visual)
     {
-        if (owner != null)
-            this.owner = owner;
-
+        if (owner != null) this.owner = owner;
         this.animator = visual;
     }
 
@@ -30,5 +28,4 @@ public class Crouch : IStrategy
 
         return Node.Status.Success;
     }
-
 }

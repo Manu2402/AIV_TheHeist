@@ -2,26 +2,21 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class WaveMenager : MonoBehaviour
+public class WaveManager : MonoBehaviour
 {
-    private static WaveMenager instance;
-    public static WaveMenager Get()
+    private static WaveManager instance;
+
+    public static WaveManager Get()
     {
         if (instance != null) return instance;
-        instance = GameObject.FindObjectOfType<WaveMenager>();
+        instance = GameObject.FindObjectOfType<WaveManager>();
         return instance;
     }
 
-    [SerializeField]
-    private WaveData waveData;
-
-    [SerializeField]
-    private List<Spawner> spawners;
-
-    [SerializeField]
-    private ChangeScene changeScene;    
-    [SerializeField]
-    private int rewardMoney;
+    [SerializeField] private WaveData waveData;
+    [SerializeField] private List<Spawner> spawners;
+    [SerializeField] private ChangeScene changeScene;
+    [SerializeField] private int rewardMoney;
 
     private int counter;
     private int counterEnemiesDied;
@@ -32,12 +27,14 @@ public class WaveMenager : MonoBehaviour
     private int totalEnemies;
 
     private bool bIsLevelEnd;
+
     public int RewardMoney
     {
         get { return rewardMoney; }
     }
-    
+
     #region Mono
+
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -45,6 +42,7 @@ public class WaveMenager : MonoBehaviour
             Destroy(instance);
             return;
         }
+
         instance = this;
     }
 
@@ -56,6 +54,7 @@ public class WaveMenager : MonoBehaviour
         {
             totalEnemies += spawner.GetComponent<Spawner>().Enemies.PoolNumber;
         }
+
         Debug.Log(("totalEnemies: " + totalEnemies));
     }
 
@@ -68,8 +67,9 @@ public class WaveMenager : MonoBehaviour
             StartCoroutine(WinCorutine());
         }
     }
+
     #endregion
-  
+
     private IEnumerator WinCorutine()
     {
         GlobalEventManager.CastEvent(GlobalEventIndex.WinLoseLevel, GlobalEventArgsFactory.WinLoseLevelFactory(true, rewardMoney));
@@ -86,8 +86,8 @@ public class WaveMenager : MonoBehaviour
             {
                 spawner.CanSpawns = false;
             }
+
             poolEnemySpawned = true;
-            
         }
     }
 

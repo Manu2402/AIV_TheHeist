@@ -11,15 +11,15 @@ namespace Player
         private const string aimStringParameter = "Aim";
 
         #region SerializeField
-        [SerializeField]
-        private CinemachineVirtualCamera vCam;
-        [SerializeField]
-        private float zoomInValue;
-        [SerializeField]
-        private string[] animationBlockingAimNames;
+
+        [SerializeField] private CinemachineVirtualCamera vCam;
+        [SerializeField] private float zoomInValue;
+        [SerializeField] private string[] animationBlockingAimNames;
+
         #endregion
 
         #region Mono
+
         private void OnEnable()
         {
             InputManager.Player.Aim.performed += OnAimPerformed;
@@ -45,9 +45,11 @@ namespace Player
             playerController.OnReloadStarted -= OnReloadStarted; // Disable
             playerController.OnReloadEnded -= OnReloadEnded; // Enable
         }
+
         #endregion
 
         #region Callbacks
+
         private void OnRunStarted()
         {
             StopAbility();
@@ -80,14 +82,14 @@ namespace Player
         {
             SetAimEnable(true);
         }
+
         #endregion
 
         #region PrivateMethods
+
         private bool CanAim()
         {
-            return !isPrevented
-                && playerController.CurrentWeaponData != null
-                && playerVisual.CheckAnimationInAnimator(animationBlockingAimNames);
+            return !isPrevented && playerController.CurrentWeaponData != null && playerVisual.CheckAnimationInAnimator(animationBlockingAimNames);
         }
 
         private void SetAimEnable(bool value)
@@ -116,9 +118,11 @@ namespace Player
             vCam.m_Lens.FieldOfView = 45;
             playerController.OnAimEnded?.Invoke();
         }
+
         #endregion
 
         #region PublicMethods
+
         public override void OnInputDisabled()
         {
             StopAbility();
@@ -137,6 +141,7 @@ namespace Player
             playerVisual.SetAnimatorParameter(aimStringParameter, playerController.IsAiming);
             vCam.m_Lens.FieldOfView = 45;
         }
+
         #endregion
     }
 }

@@ -9,10 +9,9 @@ public class StayInIdle : IStrategy
     private IEnemyMovement owner;
     BehaviourState state = BehaviourState.IDLE;
 
-    public StayInIdle(IEnemyMovement owner = null) 
+    public StayInIdle(IEnemyMovement owner = null)
     {
-        if (owner != null)
-            this.owner = owner;
+        if (owner != null) this.owner = owner;
     }
 
     public Node.Status Process(ref BehaviourState currentState)
@@ -21,9 +20,8 @@ public class StayInIdle : IStrategy
 
         currentState = state;
         if (owner != null) owner.StopMovement();
-        Debug.Log("Stay in Idle"); 
+        Debug.Log("Stay in Idle");
 
         return Node.Status.Success;
     }
-
 }

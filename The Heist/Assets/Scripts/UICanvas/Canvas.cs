@@ -3,10 +3,10 @@ using UnityEngine.UI;
 
 public class Canvas : MonoBehaviour
 {
-    [SerializeField]
-    private GameObject playerText;
+    [SerializeField] private GameObject playerText;
 
     private Text uiText;
+
     private void Awake()
     {
         GlobalEventManager.AddListener(GlobalEventIndex.ShowStringInUI, ShowStringUI);
@@ -22,6 +22,7 @@ public class Canvas : MonoBehaviour
         uiText.fontSize = (int)fontSize;
         playerText.SetActive(true);
     }
+
     private void HideStringUI(GlobalEventArgs message)
     {
         playerText.SetActive(false);

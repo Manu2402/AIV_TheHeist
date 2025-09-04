@@ -4,10 +4,10 @@ using UnityEngine;
 
 public class EnemyBulletRequest : MonoBehaviour, IPoolRequester
 {
-    [SerializeField] 
-    private PoolData[] bullets;
+    [SerializeField] private PoolData[] bullets;
 
-    public PoolData[] Datas {
+    public PoolData[] Datas
+    {
         get { return bullets; }
     }
 }

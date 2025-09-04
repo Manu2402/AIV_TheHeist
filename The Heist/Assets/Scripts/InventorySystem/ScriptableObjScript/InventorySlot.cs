@@ -2,7 +2,7 @@ using UnityEngine;
 
 public enum SlotType
 {
-    FirstWeapon = 0, 
+    FirstWeapon = 0,
     SecondWeapon = 1,
     ThrowableWeapon = 2
 }
@@ -10,13 +10,18 @@ public enum SlotType
 [System.Serializable]
 public class InventorySlot
 {
-    [SerializeField]
-    private ItemData itemData;
-    [SerializeField]
-    private int amount;
+    [SerializeField] private ItemData itemData;
+    [SerializeField] private int amount;
 
-    public ItemData ItemData { get { return itemData; } }
-    public int Amount {  get { return amount; } }
+    public ItemData ItemData
+    {
+        get { return itemData; }
+    }
+
+    public int Amount
+    {
+        get { return amount; }
+    }
 
     public InventorySlot(ItemData item, int amount)
     {
@@ -26,7 +31,6 @@ public class InventorySlot
 
     public void AddAmount(int value)
     {
-        amount =Mathf.Clamp(amount+value,0,999);
+        amount = Mathf.Clamp(amount + value, 0, 999);
     }
-
 }

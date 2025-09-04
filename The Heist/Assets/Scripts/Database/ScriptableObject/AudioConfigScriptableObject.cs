@@ -5,8 +5,9 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Audio Config", menuName = "Guns/Audio Config", order = 5)]
 public class AudioConfigScriptableObject : ScriptableObject
 {
-    [Range(0f, 1f)]
+    [Range(0f, 1f)] 
     public float volume = 1f;
+    
     public AudioClip[] FireClip;
     public AudioClip EmptyClip;
     public AudioClip ReloadClip;

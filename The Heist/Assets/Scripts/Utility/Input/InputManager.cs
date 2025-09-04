@@ -14,5 +14,4 @@ public static class InputManager
     {
         get { return input.Player; }
     }
-
 }

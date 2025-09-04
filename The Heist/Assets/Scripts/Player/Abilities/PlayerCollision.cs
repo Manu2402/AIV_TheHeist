@@ -6,10 +6,8 @@ namespace Player
     {
         private const string groundedParameter = "Grounded";
 
-        [SerializeField]
-        protected LayerMask groundLayer;
-        [SerializeField]
-        private SphereCollider groundCollider;
+        [SerializeField] protected LayerMask groundLayer;
+        [SerializeField] private SphereCollider groundCollider;
 
         private void Update()
         {
@@ -23,8 +21,10 @@ namespace Player
             bool wasGrounded = playerController.IsGrounded;
             Vector3 centerPoint = groundCollider.transform.position;
             float sphereRadius = groundCollider.radius;
+            
             playerController.IsGrounded = Physics.OverlapSphere(centerPoint, sphereRadius, groundLayer).Length != 0;
             if (wasGrounded == playerController.IsGrounded) return;
+            
             if (wasGrounded)
             {
                 playerController.OnGroundReleased?.Invoke();
@@ -38,6 +38,7 @@ namespace Player
         }
 
         #region PublicMethods
+
         public override void OnInputDisabled()
         {
             isPrevented = true;
@@ -48,7 +49,10 @@ namespace Player
             isPrevented = false;
         }
 
-        public override void StopAbility() { }
+        public override void StopAbility()
+        {
+        }
+
         #endregion
     }
 }

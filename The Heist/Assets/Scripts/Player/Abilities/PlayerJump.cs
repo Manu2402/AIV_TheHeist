@@ -5,10 +5,10 @@ namespace Player
 {
     public class PlayerJump : PlayerAbilityBase
     {
-        [SerializeField]
-        private float jumpForce;
+        [SerializeField] private float jumpForce;
 
         #region Mono
+
         private void OnEnable()
         {
             playerController.OnGroundLanded += OnGroundLanded;
@@ -20,9 +20,11 @@ namespace Player
             playerController.OnGroundLanded -= OnGroundLanded;
             InputManager.Player.Jump.performed -= OnJumpPerformed;
         }
+
         #endregion
 
         #region PrivateMethods
+
         private void OnJumpPerformed(InputAction.CallbackContext context)
         {
             if (!CanJump()) return;
@@ -40,9 +42,11 @@ namespace Player
         {
             return !isPrevented && playerController.IsGrounded;
         }
+
         #endregion
 
         #region PublicMethods
+
         public override void OnInputDisabled()
         {
             isPrevented = true;
@@ -53,7 +57,11 @@ namespace Player
             isPrevented = false;
         }
 
-        public override void StopAbility() { isPrevented = true; }
+        public override void StopAbility()
+        {
+            isPrevented = true;
+        }
+
         #endregion
     }
 }

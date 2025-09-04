@@ -1,4 +1,3 @@
-
 public class Sequence : Node
 {
     public Sequence(string name, int priority = 0) : base(name, priority) { }

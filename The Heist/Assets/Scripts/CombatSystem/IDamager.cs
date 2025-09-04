@@ -1,3 +1,1 @@
-public interface IDamager {
-
-}
+public interface IDamager { }

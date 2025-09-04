@@ -4,9 +4,10 @@ using UnityEngine;
 
 public class SpotMenager : MonoBehaviour
 {
-    [SerializeField]
-    private List<Spot> spots;
+    [SerializeField] private List<Spot> spots;
 
-    public List<Spot> Spots {  get { return spots; } }
-
+    public List<Spot> Spots
+    {
+        get { return spots; }
+    }
 }

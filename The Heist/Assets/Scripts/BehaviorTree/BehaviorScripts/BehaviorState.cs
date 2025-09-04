@@ -6,5 +6,4 @@ public enum BehaviourState
     RELOADING,
     STUNNED,
     END
-
 }

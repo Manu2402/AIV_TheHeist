@@ -4,10 +4,11 @@ namespace Player
 {
     public class PlayerCurrency : PlayerAbilityBase
     {
-        // SCHIFO!
-        private static int money = 1000; // Imposta un valore iniziale per la valuta del giocatore       
-        
+        // Bleh!
+        private static int money = 1000;
+
         #region Override
+
         public override void OnInputDisabled()
         {
             isPrevented = true;
@@ -19,9 +20,11 @@ namespace Player
         }
 
         public override void StopAbility() { }
+
         #endregion
 
         #region Mono
+
         private void OnEnable()
         {
             playerController.OnTryToBuyItem += OnTryToBuyItem;
@@ -36,30 +39,19 @@ namespace Player
 
         private void Start()
         {
-            //if (PlayerPrefs.GetInt("money") != 0)
-            //{
-            //    money = PlayerPrefs.GetInt("money");
-            //}
-            //else
-            //{
-            //    money = 1000;
-            //}
             GlobalUpdateWallet();
             Debug.Log("Player money: " + money);
         }
+
         #endregion
 
-        // Metodo per aggiungere denaro al giocatore
         public void AddMoney(int amount)
         {
             money += amount;
             GlobalUpdateWallet();
             Debug.Log("Added money: " + amount + ". New balance: " + money);
-            
-            //PlayerPrefs.SetInt("money", money);
         }
 
-        // Metodo per rimuovere denaro dal giocatore
         public bool SpendMoney(int amount)
         {
             if (money >= amount)
@@ -67,16 +59,14 @@ namespace Player
                 money -= amount;
                 Debug.Log("Spent money: " + amount + ". New balance: " + money);
                 GlobalUpdateWallet();
-                
-                //PlayerPrefs.SetInt("money", money);
-                
+
                 return true;
             }
+
             Debug.Log("Not enough money. Current balance: " + money);
-            return false;            
+            return false;
         }
 
-        // Metodo per verificare se il giocatore può permettersi un certo costo
         private bool OnTryToBuyItem(int cost)
         {
             if (isPrevented) return false;
@@ -95,7 +85,7 @@ namespace Player
         {
             GlobalEventManager.CastEvent(GlobalEventIndex.UpdatePlayerWallet, GlobalEventArgsFactory.UpdatePlayerWalletFactory(money));
         }
-        #endregion
 
+        #endregion
     }
 }

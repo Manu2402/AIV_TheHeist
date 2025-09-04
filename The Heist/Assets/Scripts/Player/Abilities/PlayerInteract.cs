@@ -7,12 +7,9 @@ namespace Player
     {
         private const string sellingWeaponTag = "SellingWeapon";
 
-        [SerializeField]
-        private float distance;
-        [SerializeField]
-        private LayerMask layerMask;
-        [SerializeField]
-        private LayerMask wallMask;
+        [SerializeField] private float distance;
+        [SerializeField] private LayerMask layerMask;
+        [SerializeField] private LayerMask wallMask;
 
         private GameObject itemDetected;
         private Item itemComponent;
@@ -20,6 +17,7 @@ namespace Player
         private bool canInteract = false;
 
         #region Override
+
         public override void OnInputDisabled()
         {
             isPrevented = true;
@@ -31,9 +29,11 @@ namespace Player
         }
 
         public override void StopAbility() { }
+
         #endregion
 
         #region Mono
+
         private void OnEnable()
         {
             InputManager.Player.Interact.performed += OnInteractPerform;
@@ -53,15 +53,17 @@ namespace Player
             if (isPrevented) return;
             DetectItem();
         }
+
         #endregion
 
         #region PrivateMethods
+
         private void DetectItem()
         {
             bool wasInteract = canInteract;
             canInteract = Physics.Raycast(playerController.CameraPositionTransform.position, playerController.CameraPositionTransform.forward, out hit, distance)
-                        && (1 << hit.collider.gameObject.layer) == layerMask.value
-                        && (1 << hit.collider.gameObject.layer) != wallMask.value;
+                          && (1 << hit.collider.gameObject.layer) == layerMask.value
+                          && (1 << hit.collider.gameObject.layer) != wallMask.value;
 
             if (wasInteract == canInteract) return;
             if (canInteract)
@@ -80,8 +82,10 @@ namespace Player
         private void ItemDetected()
         {
             Debug.Log("Found");
+            
             canInteract = true;
             string message;
+            
             if (itemComponent == null)
             {
                 message = "E\nStart Mission: " + itemDetected.name;
@@ -116,12 +120,14 @@ namespace Player
             if (!canInteract) return;
 
             #region Case: ChangeScene
+
             ChangeScene sceneRef = itemDetected.GetComponent<ChangeScene>();
             if (sceneRef != null)
             {
                 sceneRef.ChangeSceneStarter = true;
                 return;
             }
+
             #endregion
 
             itemComponent = itemDetected.GetComponent<Item>();
@@ -146,13 +152,13 @@ namespace Player
                     break;
                 default: return;
             }
-            
+
             if (itemDetected.CompareTag(sellingWeaponTag))
             {
                 if (playerController.OnTryToBuyItem == null) return;
                 if (playerController.OnTryToBuyItem.Invoke(itemComponent.ItemData.Cost))
                 {
-                    GlobalEventManager.CastEvent(GlobalEventIndex.BuyItem,GlobalEventArgsFactory.BuyItemFactory(itemDetected));
+                    GlobalEventManager.CastEvent(GlobalEventIndex.BuyItem, GlobalEventArgsFactory.BuyItemFactory(itemDetected));
                     playerController.OnPickUpItem?.Invoke(pickUpItem);
 
                     if (pickUpItem is IInventoried)
@@ -176,9 +182,11 @@ namespace Player
                     playerController.Inventory.AddItem(itemComponent.ItemData, itemComponent.Quantity);
                     itemComponent.Pickuppable = false;
                 }
+
                 itemDetected.SetActive(false);
             }
         }
+
         #endregion
     }
 }

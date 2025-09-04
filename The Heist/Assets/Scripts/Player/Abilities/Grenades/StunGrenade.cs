@@ -1,17 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+
 public class StunGrenade : GrenadeBase
 {
-    [SerializeField]
-    private PoolData stunZones;
+    [SerializeField] private PoolData stunZones;
     private Vector3 zoneSize;
 
     private float visualTimer = 0.5f;
     private float stunnedTimer = 1f;
 
     private GameObject zone;
-    GrenadeType type;
+    public GrenadeType type;
 
     private bool HasExplode = false;
 
@@ -20,6 +20,7 @@ public class StunGrenade : GrenadeBase
         base.OnCollisionEnter(collision);
         Explode(radius, GrenadeType.Stun);
     }
+
     public override void Explode(float radius, GrenadeType grenadeType)
     {
         if (HasExplode) return;
@@ -38,25 +39,24 @@ public class StunGrenade : GrenadeBase
                 var enemy = c.GetComponent<BehaviorTreePoliceOfficer>();
                 enemy.StartStunCoroutine(stunnedTimer);
             }
+
             if (c.tag == "Sniper")
             {
                 var enemy = c.GetComponent<BehaviorTreeSniper>();
                 enemy.StartStunCoroutine(stunnedTimer);
-
             }
-
         }
+
         HasExplode = true;
         StartCoroutine(visualDestroy());
     }
 
     IEnumerator visualDestroy()
     {
-            zone.SetActive(true);
-            yield return new WaitForSeconds(visualTimer);
-            zone.SetActive(false);
-            HasExplode = false;
-            base.Explode(radius, type);
+        zone.SetActive(true);
+        yield return new WaitForSeconds(visualTimer);
+        zone.SetActive(false);
+        HasExplode = false;
+        base.Explode(radius, type);
     }
-
 }

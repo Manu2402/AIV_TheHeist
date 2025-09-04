@@ -1,33 +1,44 @@
 using System;
 
-public class Preconditions {
+public class Preconditions
+{
     Preconditions() { }
-    
-    public static T CheckNotNull<T>(T reference) {
+
+    public static T CheckNotNull<T>(T reference)
+    {
         return CheckNotNull(reference, null);
     }
 
-    public static T CheckNotNull<T>(T reference, string message) {
+    public static T CheckNotNull<T>(T reference, string message)
+    {
         // Can find OrNull Extension Method (and others) here: https://github.com/adammyhre/Unity-Utils
-        if (reference is UnityEngine.Object obj && obj.OrNull() == null) {
+        if (reference is UnityEngine.Object obj && obj.OrNull() == null)
+        {
             throw new ArgumentNullException(message);
         }
-        if (reference is null) {
+
+        if (reference is null)
+        {
             throw new ArgumentNullException(message);
         }
+
         return reference;
     }
 
-    public static void CheckState(bool expression) {
+    public static void CheckState(bool expression)
+    {
         CheckState(expression, null);
     }
 
-    public static void CheckState(bool expression, string messageTemplate, params object[] messageArgs) {
+    public static void CheckState(bool expression, string messageTemplate, params object[] messageArgs)
+    {
         CheckState(expression, string.Format(messageTemplate, messageArgs));
     }
 
-    public static void CheckState(bool expression, string message) {
-        if (expression) {
+    public static void CheckState(bool expression, string message)
+    {
+        if (expression)
+        {
             return;
         }
 

@@ -4,32 +4,37 @@ using System;
 
 public class InventoryUI : VisualElement
 {
-    //Factory class per definire nuovi elementi
     public new class UXmlFactory : UxmlFactory<InventoryUI, UxmlTraits>
     {
     }
 
-    //aggiungiamo un nuovo elemento nell'inspector dell UI toolkit che andranno a settare i valori  degli inventories
     public new class UxmlTraits : VisualElement.UxmlTraits
     {
-        UxmlIntAttributeDescription maxSlotsNumber = new UxmlIntAttributeDescription()  //nuova variabile intera Max_Slots_Size
+        UxmlIntAttributeDescription maxSlotsNumber = new UxmlIntAttributeDescription()
         {
             name = "Max_Slots_Number"
         };
-       
-        public override void Init(VisualElement ve, IUxmlAttributes bag, CreationContext cc)    //linko i valori che andr� a inserire con i valori della classe PointBar
+
+        public override void Init(VisualElement ve, IUxmlAttributes bag, CreationContext cc)
         {
             base.Init(ve, bag, cc);
-
-            (ve as InventoryUI).MaxSlotsNumber = maxSlotsNumber.GetValueFromBag(bag, cc); 
+            (ve as InventoryUI).MaxSlotsNumber = maxSlotsNumber.GetValueFromBag(bag, cc);
         }
     }
-
 
     private VisualTreeAsset slotTemplate;
     private VisualElement slotContainer;
     private int maxSlotsNumber;
-    public int MaxSlotsNumber { get { return maxSlotsNumber; } set { maxSlotsNumber = value; CreateSlots(); } }
+
+    public int MaxSlotsNumber
+    {
+        get { return maxSlotsNumber; }
+        set
+        {
+            maxSlotsNumber = value;
+            CreateSlots();
+        }
+    }
 
     public InventoryUI()
     {
@@ -42,15 +47,13 @@ public class InventoryUI : VisualElement
         hierarchy.Add(slotContainer);
     }
 
-
     public void AddToSlotItem(int index, IInventoried itemObjToSwitch, int amount)
     {
-        VisualElement slot =  slotContainer[index];
+        VisualElement slot = slotContainer[index];
         if (slot == null) return;
-        //condizione brutta per dire che hai gi� l'arma raccolta nell'inventario
         if (slot.Q<VisualElement>("ItemIcon").style.backgroundImage == itemObjToSwitch.Texture2D)
         {
-            int newAmount = Math.Clamp(int.Parse(slot.Q<Label>("BulletsNumber").text) + amount,0,999) ;
+            int newAmount = Math.Clamp(int.Parse(slot.Q<Label>("BulletsNumber").text) + amount, 0, 999);
             SetBulletsNumber(slotContainer[index], newAmount);
         }
         else
@@ -59,13 +62,14 @@ public class InventoryUI : VisualElement
         }
     }
 
-
     #region Private Methods
+
     private void SwitchSlotItem(int index, IInventoried itemObjToSwitch, int amount)
     {
         SetBackgroundTexture(slotContainer[index], itemObjToSwitch.Texture2D);
         SetBulletsNumber(slotContainer[index], amount);
     }
+
     private void CreateSlots()
     {
         slotContainer.Clear();
@@ -79,13 +83,14 @@ public class InventoryUI : VisualElement
     }
 
     private void SetBackgroundTexture(VisualElement slot, Texture2D texture)
-    {   
+    {
         slot.Q<VisualElement>("ItemIcon").style.backgroundImage = texture;
     }
+
     private void SetBulletsNumber(VisualElement slot, int number)
     {
         slot.Q<Label>("BulletsNumber").text = number.ToString();
     }
-    #endregion
 
+    #endregion
 }

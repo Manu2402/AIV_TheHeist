@@ -2,67 +2,66 @@ using System;
 using UnityEngine;
 
 [Serializable]
-public class DamageContainer {
-    #region  SerializeField
+public class DamageContainer
+{
+    #region SerializeField
 
-    [SerializeField] 
-    private IDamager damager;
-    [SerializeField]
-    private DamageType damageType;
-    [SerializeField] 
-    private float damage;
-    [SerializeField] 
-    private Vector3 damageImpulse;
-    [SerializeField] 
-    private float freezeTime;
+    [SerializeField] private IDamager damager;
+    [SerializeField] private DamageType damageType;
+    [SerializeField] private float damage;
+    [SerializeField] private Vector3 damageImpulse;
+    [SerializeField] private float freezeTime;
 
     #endregion
 
     private Vector3 contactPoint;
-    
-    #region PublicProperties
-    public IDamager Damager {
-        get { return damager; }
 
+    #region PublicProperties
+
+    public IDamager Damager
+    {
+        get { return damager; }
     }
 
-    public DamageType DamageType {
+    public DamageType DamageType
+    {
         get { return damageType; }
     }
 
-    public float Damage {
+    public float Damage
+    {
         get { return damage; }
         set { damage = value; }
     }
 
-    public Vector3 DamageImpulse {
+    public Vector3 DamageImpulse
+    {
         get { return damageImpulse; }
     }
 
-    public float FreezeTime {
+    public float FreezeTime
+    {
         get { return freezeTime; }
     }
 
-    public Vector3 ContactPoint {
+    public Vector3 ContactPoint
+    {
         get { return contactPoint; }
         set { contactPoint = value; }
     }
 
-    public bool DamageResult {
-        get;
-        set;
-    }
+    public bool DamageResult { get; set; }
 
-    public Vector3 AttackImpulse {
-        get;
-        set;
-    }
+    public Vector3 AttackImpulse { get; set; }
+
     #endregion
 
     #region PublicMethods
-    public void SetContactPoint (Vector3 contactPoint) {
+
+    public void SetContactPoint(Vector3 contactPoint)
+    {
         this.contactPoint = contactPoint;
     }
-    #endregion
 
+    #endregion
 }

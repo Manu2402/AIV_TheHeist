@@ -11,15 +11,26 @@ public class Spawner : MonoBehaviour
     [Header("Snipers Only")] 
     [SerializeField] private List<Spot> covers;
 
-    public bool CanSpawns { get { return canSpawn; } set { canSpawn = value; } }
-    public PoolData Enemies { get { return enemies; } }
+    public bool CanSpawns
+    {
+        get { return canSpawn; }
+        set { canSpawn = value; }
+    }
+
+    public PoolData Enemies
+    {
+        get { return enemies; }
+    }
 
     private bool spawn;
     private float CD;
-    private  GameObject currentEnemy;
-  //  private BehaviorTreeSniper sniperBT;
+    private GameObject currentEnemy;
 
-    public float SpawnRate { get { return spawnRate; } set {  spawnRate = value; } }
+    public float SpawnRate
+    {
+        get { return spawnRate; }
+        set { spawnRate = value; }
+    }
 
     private void Start()
     {
@@ -29,30 +40,30 @@ public class Spawner : MonoBehaviour
 
     private void SpawnerMethod()
     {
-        if (canSpawn) {
-            if (spawn) {
+        if (canSpawn)
+        {
+            if (spawn)
+            {
                 currentEnemy = Pooler.Istance.GetPooledObject(enemies);
-                if (currentEnemy != null) {
-                    // if (currentEnemy.CompareTag("Untagged")) 
-                    //if (!currentEnemy.CompareTag("Untagged") && currentEnemy.CompareTag("Snipers"))
-                    //{
-                    //    sniperBT = currentEnemy.GetComponent<BehaviorTreeSniper>();
-                        
-                    //    sniperBT.Spots = covers;
-                    //    WaveMenager.Get().CountSpawn(); 
-                    //}
+                if (currentEnemy != null)
+                {
                     currentEnemy.transform.position = transform.position;
                     currentEnemy.SetActive(true);
-                    WaveMenager.Get().CountSpawn();
+                    WaveManager.Get().CountSpawn();
                 }
+
                 CD = spawnRate;
             }
         }
     }
-    private void Update() {
-        if (CD > 0) {
+
+    private void Update()
+    {
+        if (CD > 0)
+        {
             CD -= Time.deltaTime;
-            if (CD <= 0) {
+            if (CD <= 0)
+            {
                 SpawnerMethod();
             }
         }

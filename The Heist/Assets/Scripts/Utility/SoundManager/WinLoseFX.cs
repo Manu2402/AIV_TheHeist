@@ -4,13 +4,9 @@ using UnityEngine;
 
 public class WinLoseFX : MonoBehaviour
 {
-    [SerializeField]
-    private AudioClip winSoundFX;
-    [SerializeField]
-    private AudioClip loseSoundFX;
-
-    [SerializeField]
-    float volume;
+    [SerializeField] private AudioClip winSoundFX;
+    [SerializeField] private AudioClip loseSoundFX;
+    [SerializeField] float volume;
 
     private void OnEnable()
     {
@@ -26,15 +22,15 @@ public class WinLoseFX : MonoBehaviour
     {
         GlobalEventArgsFactory.WinLoseLevelParser(message, out bool hasWin, out int rewards);
 
-        SoundMenager.instance.StopMusic();
+        SoundManager.instance.StopMusic();
 
         if (hasWin)
         {
-            SoundMenager.instance.PlaySoundFXClip(winSoundFX, transform, volume);
+            SoundManager.instance.PlaySoundFXClip(winSoundFX, transform, volume);
         }
         else
         {
-            SoundMenager.instance.PlaySoundFXClip(loseSoundFX, transform, volume);
+            SoundManager.instance.PlaySoundFXClip(loseSoundFX, transform, volume);
         }
     }
 }

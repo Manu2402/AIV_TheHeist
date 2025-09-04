@@ -1,18 +1,16 @@
 using UnityEngine;
 
-public enum EnemyMovementType  
+public enum EnemyMovementType
 {
-    ground
-
+    Ground
 }
 
-public interface IEnemyMovement 
+public interface IEnemyMovement
 {
-
     void SetMovementSpeed(float movementSpeed);
     void SetInputDirection(Vector3 inputDirection);
     void ReverseInputDirection();
-    void Jump(); 
+    void Jump();
     void StopMovement();
     void SetJumpForce(float jumpForce);
     void SetFaceDirection(Transform targetTransform);
@@ -26,19 +24,7 @@ public interface IEnemyMovement
     void MoveToTarget(Vector3 target, float speed);
     Vector3 GetLocation();
 
-    
-
-    Vector3 InputDirection
-    {
-        get;
-    }
-    bool FaceDirection
-    {
-        get;
-    }
-    bool IsStunned
-    {
-        get;
-        set;
-    }
+    Vector3 InputDirection { get; }
+    bool FaceDirection { get; }
+    bool IsStunned { get; set; }
 }

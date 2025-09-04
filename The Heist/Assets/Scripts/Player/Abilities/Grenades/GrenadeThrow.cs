@@ -5,17 +5,14 @@ namespace Player
 {
     public class GrenadeThrow : PlayerAbilityBase, IPoolRequester
     {
-        [Header("Variables References")]
-        [SerializeField]
+        [Header("Variables References")] [SerializeField]
         private Transform attackPoint;
-        [SerializeField]
-        private PoolData[] grenadeType;
 
-        [Header("Settings")]
-        [SerializeField] private float throwCooldown;
+        [SerializeField] private PoolData[] grenadeType;
 
-        [Header("Throwing")]
-        [SerializeField] private float throwForce;
+        [Header("Settings")] [SerializeField] private float throwCooldown;
+
+        [Header("Throwing")] [SerializeField] private float throwForce;
         [SerializeField] private float throwUpwardForce;
 
         private GrenadeType currentGrenadeType = GrenadeType.Incendiary;
@@ -23,13 +20,16 @@ namespace Player
         private float currentThrowCD = 0;
 
         #region Interface: IPoolRequest
+
         public PoolData[] Datas
         {
             get { return grenadeType; }
         }
+
         #endregion
 
         #region Mono
+
         public void OnEnable()
         {
             InputManager.Player.ThrowGrenade.performed += Throw;
@@ -53,27 +53,31 @@ namespace Player
                 }
             }
         }
+
         #endregion
 
         #region Override
+
         public override void OnInputDisabled()
         {
             isPrevented = true;
         }
+
         public override void OnInputEnabled()
         {
             isPrevented = false;
         }
+
         public override void StopAbility() { }
+
         #endregion
 
         #region Private Methods
+
         private void Throw(InputAction.CallbackContext e)
         {
             if (!CanThrow()) return;
-            //Player mi passa un valore per determinare la granata
 
-            //Scelgo la pool in base al valore
             IGrenade grenadeComponent;
             switch (currentGrenadeType)
             {
@@ -85,7 +89,7 @@ namespace Player
                     break;
                 default: return;
             }
-            //Get From Pool
+
             if (grenadeComponent == null) return;
 
             grenadeComponent.Throw(playerController.CameraPositionTransform, attackPoint, throwForce, throwUpwardForce);
@@ -100,9 +104,7 @@ namespace Player
 
         private bool CanThrow()
         {
-            return !isPrevented
-                && canThrow
-                && playerController.Inventory.InventorySlots[(int)ItemType.ThrowableWeapon].Amount > 0;
+            return !isPrevented && canThrow && playerController.Inventory.InventorySlots[(int)ItemType.ThrowableWeapon].Amount > 0;
         }
 
         private void PickUpGrenade(ItemData item)
@@ -111,6 +113,7 @@ namespace Player
             ThrowableData grenade = item as ThrowableData;
             currentGrenadeType = grenade.GrenadeType;
         }
+
         #endregion
     }
 }

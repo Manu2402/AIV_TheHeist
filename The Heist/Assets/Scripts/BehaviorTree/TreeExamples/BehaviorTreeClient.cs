@@ -9,12 +9,9 @@ public class BehaviorTreeClient : MonoBehaviour
 
     private NavMeshAgent ownerAgent;
 
-    [SerializeField]
-    private GameObject player;
+    [SerializeField] private GameObject player;
     [SerializeField] float maxDistanceToEscape = 20;
-    [SerializeField] float speed = 5;
     [SerializeField] float desiredDistance;
-
 
     bool isEscaping = false;
 
@@ -36,37 +33,33 @@ public class BehaviorTreeClient : MonoBehaviour
 
         var sequence = new Sequence("Choose");
         sequence.AddChild(new Leaf("CanEscapeOrCrouch", new Condition(IsPlayerDistance)));
-      
+
         var randomSelector = new RandomSelector("Escape||Crouch");
         randomSelector.AddChild(new Leaf("RunAway", new ActionStrategy(MoveToPosition)));
-        randomSelector.AddChild(new Leaf("Crouch", new StayInIdle())); //NEED ANIMATOR
+        randomSelector.AddChild(new Leaf("Crouch", new StayInIdle()));
 
         sequence.AddChild(randomSelector);
 
         selector.AddChild(sequence);
         selector.AddChild(sequenceIdle);
         tree.AddChild(selector);
-
     }
 
     void Update()
     {
         tree.Process();
     }
+
     void OnEnterIdle()
     {
         isEscaping = false;
     }
 
-
-
-
-
-    //DA INSERIRE IN SINGOLE CLASSI PER RIUTILIZZARLE
     bool IsPlayerDistance()
     {
-        return (transform.position - player.transform.position).sqrMagnitude < maxDistanceToEscape * 2; //Da correggere!!!
+        return (transform.position - player.transform.position).sqrMagnitude < maxDistanceToEscape * 2;
     }
+
     void MoveToPosition()
     {
         Vector3 newPosition;
@@ -76,7 +69,10 @@ public class BehaviorTreeClient : MonoBehaviour
             ownerAgent.SetDestination(newPosition);
             isEscaping = true;
         }
-        else Debug.Log("Not found new position");
+        else
+        {
+            Debug.Log("Not found new position");
+        }
     }
 
     bool FindNewPosition(Vector3 referencePosition, float desiredDistance, out Vector3 newPosition)
@@ -85,11 +81,11 @@ public class BehaviorTreeClient : MonoBehaviour
 
         for (int attempts = 0; attempts < 20; attempts++)
         {
-            // Sample a random position within the desired distance
+            // Sample a random position within the desired distance.
             Vector3 randomOffset = Random.insideUnitSphere * desiredDistance;
             Vector3 samplePosition = referencePosition + randomOffset;
 
-            // Check if the sampled position is valid on the NavMesh
+            // Check if the sampled position is valid on the NavMesh.
             NavMeshHit hit;
             if (NavMesh.SamplePosition(samplePosition, out hit, desiredDistance, NavMesh.AllAreas))
             {
@@ -98,6 +94,6 @@ public class BehaviorTreeClient : MonoBehaviour
             }
         }
 
-        return false; // No valid position found after maxAttempts
+        return false; // No valid position found after "maxAttempts".
     }
 }

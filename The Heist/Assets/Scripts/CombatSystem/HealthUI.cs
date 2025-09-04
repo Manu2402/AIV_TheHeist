@@ -3,21 +3,21 @@ using UnityEngine;
 
 public class HealthUI : VisualElement
 {
-    public new class UXmlFactory : UxmlFactory<HealthUI, UxmlTraits>
-    {
-    }
+    public new class UXmlFactory : UxmlFactory<HealthUI, UxmlTraits> { }
+
     public new class UxmlTraits : VisualElement.UxmlTraits
     {
-        UxmlFloatAttributeDescription currentHealth = new UxmlFloatAttributeDescription()  //nuova variabile intera Max_Slots_Size
+        UxmlFloatAttributeDescription currentHealth = new UxmlFloatAttributeDescription()
         {
             name = "Current_Health"
         };
-        UxmlFloatAttributeDescription maxHealth = new UxmlFloatAttributeDescription()  //nuova variabile intera Max_Slots_Size
+
+        UxmlFloatAttributeDescription maxHealth = new UxmlFloatAttributeDescription()
         {
             name = "Max_Health"
         };
 
-        public override void Init(VisualElement ve, IUxmlAttributes bag, CreationContext cc)    //linko i valori che andro a inserire con i valori della classe PointBar
+        public override void Init(VisualElement ve, IUxmlAttributes bag, CreationContext cc)
         {
             base.Init(ve, bag, cc);
 
@@ -25,14 +25,28 @@ public class HealthUI : VisualElement
             (ve as HealthUI).MaxHealth = maxHealth.GetValueFromBag(bag, cc);
         }
     }
+
     private VisualTreeAsset healthBarTemplate;
     private VisualElement healthBarContainer;
 
     private float currentHealth;
     private float maxHealth;
 
-    public float CurrentHealth { get { return currentHealth; } set { currentHealth = value; SetHealthUI();} }
-    public float MaxHealth { get { return maxHealth; } set { maxHealth = value; } }
+    public float CurrentHealth
+    {
+        get { return currentHealth; }
+        set
+        {
+            currentHealth = value;
+            SetHealthUI();
+        }
+    }
+
+    public float MaxHealth
+    {
+        get { return maxHealth; }
+        set { maxHealth = value; }
+    }
 
     public HealthUI()
     {
@@ -55,8 +69,7 @@ public class HealthUI : VisualElement
 
     private void SetProgressBarParam(VisualElement progressBar, float value)
     {
-        float percentValue = (value / maxHealth)*100;
+        float percentValue = (value / maxHealth) * 100;
         progressBar.style.width = Length.Percent(percentValue);
     }
-
 }

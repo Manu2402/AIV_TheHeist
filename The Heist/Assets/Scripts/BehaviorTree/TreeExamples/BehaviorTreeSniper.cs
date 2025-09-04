@@ -10,15 +10,17 @@ public class BehaviorTreeSniper : MonoBehaviour
 
     private IEnemyMovement ownerMovement;
     private EnemyShooter ownerShooter;
-    private WaveMenager waveMenager;
+    private WaveManager waveMenager;
     private GameObject player;
 
     private SpotMenager spotMenager;
     private bool isDead;
     private Spot spot;
+    
     #endregion
 
     #region SerializeField
+    
     [SerializeField] private EnemyVisual enemyVisual;
     [SerializeField] private List<Spot> spots;
     [SerializeField] float maxDistanceToShoot = 20;
@@ -30,8 +32,10 @@ public class BehaviorTreeSniper : MonoBehaviour
     #endregion
 
     #region Properties
+    
     public bool IsStunned { get { return isStunned; } set { isStunned = value; } }
     public List<Spot> Spots { get { return spots; } set { spots = value; } }
+    
     #endregion
 
     #region Mono
@@ -41,24 +45,20 @@ public class BehaviorTreeSniper : MonoBehaviour
         ownerMovement = GetComponent<EnemyComponent>().GetEnemyMovement();
         ownerShooter = GetComponent<EnemyShooter>();
 
-        waveMenager = GameObject.FindObjectOfType<WaveMenager>();
+        waveMenager = GameObject.FindObjectOfType<WaveManager>();
 
         spotMenager = GameObject.Find("SpotManager").GetComponent<SpotMenager>();
 
         Spots = spotMenager.Spots;
         spot = GetSpot();
 
-
         player = GameObject.Find("Player");
-
-
         tree = new BehaviourTree("Sniper");
 
         Sequence MoveToSpot = new Sequence("MoveToSpot");
 
         MoveToSpot.AddChild(new Leaf("CanMoveToSpot", new Condition(CanMoveToSpot)));
         MoveToSpot.AddChild(new Leaf("MoveToSpot", new FollowTarget(ownerMovement, spot.SpotPosition(), speed, enemyVisual, false), behaviorTree: tree));
-
 
         Sequence stunned = new Sequence("Stunned");
         stunned.AddChild(new Leaf("CanStun?", new Condition(() => CanStun())));
@@ -80,15 +80,17 @@ public class BehaviorTreeSniper : MonoBehaviour
 
         tree.AddChild(selector);
     }
+    
     private void FixedUpdate()
     {
         if (isDead) return;
         tree.Process();
-
     }
+    
     #endregion
 
     #region PrivateMethods
+    
     private Spot GetSpot()
     {
         foreach (var spot in spots)
@@ -102,18 +104,23 @@ public class BehaviorTreeSniper : MonoBehaviour
         }
         return null;
     }
+    
     #endregion
 
     #region Condition
+    
     private bool CanMoveToSpot()
     {
         float dist = Vector3.Distance(transform.position, spot.transform.position);
+        
         if (dist <= 5)
         {
             return false;
         }
+        
         return true;
     }
+    
     bool CanStun()
     {
         if (isStunned) return true;
@@ -125,6 +132,7 @@ public class BehaviorTreeSniper : MonoBehaviour
     #endregion
 
     #region AnimationEvent
+    
     public void EndAnimationReload(string empty)
     {
         tree.currentState = BehaviourState.END;
@@ -136,20 +144,23 @@ public class BehaviorTreeSniper : MonoBehaviour
         isDead = true;
         ownerMovement.Die();
         waveMenager.EnemyDied();
-
     }
+    
     #endregion
 
     #region Coroutine
+    
     public void StartStunCoroutine(float time)
     {
         StartCoroutine(EnemyStunned(time));
     }
+    
     IEnumerator EnemyStunned(float time)
     {
         IsStunned = true;
         yield return new WaitForSeconds(time);
         IsStunned = false;
     }
+    
     #endregion
 }

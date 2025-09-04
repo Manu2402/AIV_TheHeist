@@ -15,8 +15,7 @@ public class MoveToTarget : StrategyAction
         this.agent = agent;
         this.target = target;
     }
-    public MoveToTarget() { }
-
+    
     public override Node.Status Process(ref BehaviourState currentState)
     {
         if (Vector3.Distance(owner.position, target.position) < 1f)
@@ -29,5 +28,4 @@ public class MoveToTarget : StrategyAction
 
         return Node.Status.Running;
     }
-
 }
