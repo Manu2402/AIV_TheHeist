@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="Root" style="flex-grow: 1; position: relative; align-items: stretch; height: auto; width: auto; flex-direction: row;">
+        <ui:VisualElement name="DollarImage" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Texture/two-coins.png?fileID=2800000&amp;guid=8857017a97d774e4b9d24299bdadd71f&amp;type=3#two-coins&apos;); position: absolute; width: 100px; height: 100px;" />
+        <ui:Label tabindex="0" text="9999" parse-escape-sequences="true" display-tooltip-when-elided="true" name="CurrentMoney" style="align-self: stretch; transform-origin: right; right: 0; position: absolute; height: 100px; width: 163px; justify-content: flex-start; align-items: stretch; -unity-text-align: middle-center; font-size: 50px;" />
+    </ui:VisualElement>
+</ui:UXML>

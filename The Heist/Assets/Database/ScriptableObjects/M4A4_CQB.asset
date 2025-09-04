@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3a97194a9b219a41a15919a4781e51c, type: 3}
+  m_Name: M4A4_CQB
+  m_EditorClassIdentifier: 
+  itemName: M4A4
+  prefab: {fileID: 199910, guid: 4101bd880c926364d88679f098bde112, type: 3}
+  cost: 500
+  maxAmmoForMagazine: 20
+  rateOfFire: 0.2
+  damageContainer:
+    damageType: 0
+    damage: 20
+    damageImpulse: {x: 0, y: 0, z: 0}
+    freezeTime: 0
+  randomDirection: 0
+  typeOfShoot: 1
+  reloadTime: 3.5
+  range: 50
+  texture: {fileID: 2800000, guid: 00a98b3cbb4c24e4882ab60443bef5d1, type: 3}
+  audioConfig: {fileID: 11400000, guid: 7bb15c5f14067d94a89884adc8ce428c, type: 2}
+  pickuppable: 1

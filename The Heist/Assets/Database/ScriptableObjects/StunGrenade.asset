@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f6d08f98ba6e2440935aff3edeaf960, type: 3}
+  m_Name: StunGrenade
+  m_EditorClassIdentifier: 
+  itemName: StunGrenade
+  prefab: {fileID: 7010112329023122855, guid: 06c2db0d9f78c004983c00556b4d00d2, type: 3}
+  cost: 60
+  explosionRange: 10
+  damageContainer:
+    damageType: 0
+    damage: 0
+    damageImpulse: {x: 0, y: 0, z: 0}
+    freezeTime: 0
+  texture: {fileID: 2800000, guid: 6a06a57b52412f84592d336c1e1ba891, type: 3}
+  grenadeType: 1

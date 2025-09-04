@@ -1,0 +1,26 @@
+{
+    "name": "Player",
+    "rootNamespace": "",
+    "references": [
+        "GUID:6f04d385d61fb6642a912f065bbfba43",
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:d912f5b4a3a4b554a9af0370df7ad274",
+        "GUID:14f2777f1cb15c8459c3488ad70acfd5",
+        "GUID:b84990854e3a17841bd7e4d53b04825f",
+        "GUID:85b88fb8e7d224d4eb045c69935ac442",
+        "GUID:4307f53044263cf4b835bd812fc161a4",
+        "GUID:68d25a94c56889f4a8c9ade5b0075ec8",
+        "GUID:3e9f1b0977bf05041aa4364f5b37e0e6",
+        "GUID:b42fbe98b387d7b40bd7299dcf6c3cd2",
+        "GUID:a19ebf2a61c6b8944beebe48ec751e3c"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

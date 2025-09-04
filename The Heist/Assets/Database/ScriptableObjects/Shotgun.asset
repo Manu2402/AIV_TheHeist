@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3a97194a9b219a41a15919a4781e51c, type: 3}
+  m_Name: Shotgun
+  m_EditorClassIdentifier: 
+  itemName: Shotgun
+  prefab: {fileID: 160320, guid: b952b4ac9a84721429ec0ec1f125e52a, type: 3}
+  cost: 600
+  maxAmmoForMagazine: 1
+  rateOfFire: 1
+  damageContainer:
+    damageType: 1
+    damage: 25
+    damageImpulse: {x: 0, y: 0, z: 0}
+    freezeTime: 0
+  randomDirection: 0
+  typeOfShoot: 2
+  reloadTime: 1
+  range: 40
+  texture: {fileID: 2800000, guid: e9c79121e73396f4e8305f3cad3123a5, type: 3}
+  audioConfig: {fileID: 11400000, guid: f7d11cc7c9e6799419a5e3e3e1000fea, type: 2}
+  pickuppable: 1

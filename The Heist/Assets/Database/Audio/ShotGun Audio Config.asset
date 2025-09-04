@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e34f996ab6a34124c8c90dcafa2445bf, type: 3}
+  m_Name: ShotGun Audio Config
+  m_EditorClassIdentifier: 
+  volume: 0.5
+  FireClip:
+  - {fileID: 8300000, guid: 714b06d8f6f63ba46873d8e8a581285d, type: 3}
+  - {fileID: 8300000, guid: c68bbf044c80e5c4da0abfac725156ec, type: 3}
+  - {fileID: 8300000, guid: e84789568f8ec734b996fd0e022c9e88, type: 3}
+  EmptyClip: {fileID: 0}
+  ReloadClip: {fileID: 8300000, guid: 00436db40c30aa147aa7a446753cb87a, type: 3}
+  LastBulletClip: {fileID: 0}
