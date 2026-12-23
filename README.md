@@ -12,15 +12,15 @@
 
 ## 🔎 overview/
 
-**The Heist** is a third-person action game built in **Unity 2022.3.38f1** as a one-month exam project during the second year of the Video Game Programming course at AIV (Accademia Italiana dei Videogiochi). You play a bank robber pulling off heists while fending off waves of police with guns and grenades, across three escalating difficulty levels.
+**The Heist** is a third-person action game built in **Unity 2022.3.38f1**. You play a bank robber pulling off heists while fending off waves of police with guns and grenades, across three escalating difficulty levels.
 
-- **Why:** It was made in a team of five programmers under a hard one-month deadline — essentially a game-jam-style exercise, not a polish exercise. The goal was to ship something playable under real constraints, not to produce a flawless product.
-- **My role:** the player character and all of its controls, plus support on the combat system, the shoot system, the Global Event Manager integration, and scene transitions.
+- **Why:** It was a one-month exam project for the second year of the Video Game Programming course at AIV (Accademia Italiana dei Videogiochi). Five programmers worked under a hard deadline, much like in a game jam. The goal was to ship something playable under real constraints, and polish came second.
+- **My role:** I built the player character and all of its controls. I also supported the combat system, the shoot system, the Global Event Manager integration and scene transitions.
 - **What I learned:**
-  - Working inside a small team of programmers on a shared codebase, with all the coordination that implies.
+  - Working in a small team of programmers on a shared codebase, with all the coordination that implies.
   - Splitting responsibilities and keeping version control sane when everyone is touching gameplay code at once.
-  - Taking a real project from an empty scene to a finished, playable build inside a tight deadline.
-- **Status:** complete — one-month scope, delivered and playable.
+  - Taking a real project from an empty scene to a finished, playable build within a tight deadline.
+- **Status:** Complete. Delivered and playable within its one-month scope.
 
 ## 🕹️ functional/
 
@@ -31,23 +31,24 @@
    git clone https://github.com/Manu2402/AIV_TheHeist.git
    ```
 2. Open the `The Heist` folder with Unity 2022.3.38f1 (or the closest compatible Editor version you have installed).
-3. Load the main scene and hit Play — or grab the prebuilt executable from the `The Heist - Build` folder in the repo if you just want to run it.
+3. Load the main scene and hit Play.
 
-A ready-to-run build is included in the repo under `The Heist - Build`.
+If you just want to run the game, the repo includes a ready-to-run build in the `The Heist - Build` folder.
 
 ### Usage
 
-Bank-robber-with-a-gun basics: movement, running, jumping, aiming, shooting, weapon switching, grenade throwing, and interacting with the environment (doors, loot, the weapon shop). Exact key bindings live in the in-game input map (`Inputs` asset), since they're rebindable through Unity's Input System rather than hardcoded.
+The controls cover the basics of a bank robber with a gun: movement, running, jumping, aiming, shooting, weapon switching, grenade throwing, and interacting with the environment (doors, loot, the weapon shop). The exact key bindings live in the in-game input map (`Inputs` asset), since they are rebindable through Unity's Input System and not hardcoded.
 
 ### Configuration
 
-Most of the game's balancing is data-driven through ScriptableObjects rather than hardcoded in scripts:
-- `WeaponData` / `FirstWeaponData` / `SecondWeaponData` — stats per weapon
-- `ThrowableData` — grenade types and their behavior
-- `ConsumableData` / `ItemData` — pickups and inventory items
-- `WaveData` — enemy wave composition per difficulty level
+Most of the game's balancing is data-driven, through ScriptableObjects that keep the values out of the scripts:
 
-This means tuning difficulty, weapon damage, or wave pacing is a designer-facing task (edit an asset), not a recompile task.
+- `WeaponData` / `FirstWeaponData` / `SecondWeaponData`: stats per weapon
+- `ThrowableData`: grenade types and their behavior
+- `ConsumableData` / `ItemData`: pickups and inventory items
+- `WaveData`: enemy wave composition per difficulty level
+
+A designer can tune difficulty, weapon damage or wave pacing by editing an asset, with no recompiling.
 
 ### Tech stack
 
@@ -61,29 +62,31 @@ This means tuning difficulty, weapon damage, or wave pacing is a designer-facing
 
 ### Architecture
 
-The codebase is split into clearly separated systems rather than one monolithic player/enemy blob:
+The codebase is split into clearly separated systems, with no monolithic player or enemy class:
 
-- **Player**: `PlayerController` owns shared state (grounded status, movement direction, current weapon, health) and holds an array of `PlayerAbilityBase` components — one per capability (`PlayerMovement`, `PlayerJump`, `PlayerAim`, `PlayerShoot`, `PlayerChangeWeapon`, `PlayerCollision`, `PlayerInteract`, `PlayerCurrency`). Each ability is a self-contained `MonoBehaviour` that implements `OnInputDisabled` / `OnInputEnabled` / `StopAbility`, gets initialized with a reference back to the controller, and listens directly to the new Input System's action callbacks. This is effectively composition over a fat player script: adding a new capability means adding a new ability component, not touching the controller.
-- **Enemy AI**: driven by a hand-rolled **Behavior Tree** (`Node`, `Selector`, `PrioritySelector`, `RandomSelector`, `Sequence`, `Inverter`, `UntilFail`), with concrete trees per enemy archetype (`BehaviourTreePoliceOfficer`, `BehaviourTreeSniper`). Conditions (`CanFollowThePlayer`, `CanShootTheTarget`) and actions (`FollowTarget`, `MoveToTarget`, `ShootTheTarget`, `Crouch`, `Stunned`, `StayInIdle`) are implemented as swappable strategies, so different enemy types are built by wiring together different combinations of the same nodes rather than writing bespoke state machines per enemy.
-- **Combat system**: interface-driven rather than inheritance-driven — anything that can take damage implements `IDamageble`, anything that deals damage implements `IDamager`, and the actual HP bookkeeping lives in a plain serializable `HealthModule` class (not a `MonoBehaviour`) that any object can own and delegate to. Damage itself is passed around as a `DamageContainer` struct.
-- **Object pooling**: a singleton `Pooler` keeps a `Dictionary<string, GameObject[]>` keyed by pool name, with scene-load/unload hooks to tear pools down cleanly between levels. Requests go through an `IPoolRequester` / `PoolerRequest` abstraction, with concrete request types (`EnemyBulletRequest`, `EnemyDropRequest`) describing *what* to spawn without the caller needing to know pooling internals.
-- **Global Event Manager**: a static, enum-indexed event bus (`GlobalEventManager` + `GlobalEventIndex` + `GlobalEvent : UnityEvent<GlobalEventArgs>`), where event payloads are passed as an array of `ExtendedVariable` (a typed, name-tagged value wrapper) rather than a fixed struct per event. It ships with custom `PropertyDrawer` (`ExtendedVariableDrawer`, `GlobalEventToCastDrawer`) so designers can wire up typed event arguments from the Inspector instead of code. This is the piece I integrated across systems so that gameplay code (health, currency, waves) could talk to UI and audio without direct references.
-- **Data-driven design**: weapons, throwables, consumables, and wave composition are all ScriptableObject assets rather than hardcoded values, so difficulty/balance tuning doesn't require touching code.
+- **Player:** `PlayerController` owns the shared state (grounded status, movement direction, current weapon, health) and holds an array of `PlayerAbilityBase` components, one per capability (`PlayerMovement`, `PlayerJump`, `PlayerAim`, `PlayerShoot`, `PlayerChangeWeapon`, `PlayerCollision`, `PlayerInteract`, `PlayerCurrency`). Each ability is a self-contained `MonoBehaviour` that implements `OnInputDisabled` / `OnInputEnabled` / `StopAbility`. It is initialized with a reference back to the controller and listens directly to the new Input System's action callbacks. This is composition over a fat player script: a new capability means a new ability component, and the controller stays untouched.
+- **Enemy AI:** Enemies are driven by a hand-written **Behavior Tree** (`Node`, `Selector`, `PrioritySelector`, `RandomSelector`, `Sequence`, `Inverter`, `UntilFail`), with a concrete tree per enemy archetype (`BehaviourTreePoliceOfficer`, `BehaviourTreeSniper`). Conditions (`CanFollowThePlayer`, `CanShootTheTarget`) and actions (`FollowTarget`, `MoveToTarget`, `ShootTheTarget`, `Crouch`, `Stunned`, `StayInIdle`) are swappable strategies. Different enemy types come from wiring the same nodes together in different combinations, without a bespoke state machine for each one.
+- **Combat system:** It's based on interfaces and not on inheritance. Anything that can take damage implements `IDamageble`, and anything that deals damage implements `IDamager`. The HP bookkeeping lives in `HealthModule`, a plain serializable class (not a `MonoBehaviour`) that any object can own and delegate to. Damage is passed around as a `DamageContainer` struct.
+- **Object pooling:** A singleton `Pooler` keeps a `Dictionary<string, GameObject[]>` keyed by pool name, with scene-load/unload hooks to tear pools down cleanly between levels. Requests go through an `IPoolRequester` / `PoolerRequest` abstraction. Concrete request types (`EnemyBulletRequest`, `EnemyDropRequest`) describe *what* to spawn, so the caller doesn't need to know the pooling internals.
+- **Global Event Manager:** A static, enum-indexed event bus (`GlobalEventManager` + `GlobalEventIndex` + `GlobalEvent : UnityEvent<GlobalEventArgs>`). Event payloads are passed as an array of `ExtendedVariable`, a typed, name-tagged value wrapper, so there is no need for a fixed struct per event. Custom `PropertyDrawer` classes (`ExtendedVariableDrawer`, `GlobalEventToCastDrawer`) let designers wire up typed event arguments from the Inspector without writing code. This is the piece I integrated across systems, so that gameplay code (health, currency, waves) could talk to UI and audio without direct references.
+- **Data-driven design:** Weapons, throwables, consumables and wave composition are all ScriptableObject assets with no hardcoded values, so tuning difficulty and balance doesn't require touching code.
 
 ### Design decisions
 
 **Controller plus abilities for the player**
 
-- **Choice:** My main ownership was the player character and its full control surface — deciding to build it as a controller-plus-abilities composition (one `MonoBehaviour` per capability, coordinated by a thin `PlayerController`) instead of one large player script.
-- **Outcome:** That made it easier to hand off specific abilities to teammates and to plug into the new Input System's action callbacks per-ability instead of funneling every input through one place.
+- **Options:** One large player script, or a controller-plus-abilities composition with one `MonoBehaviour` per capability, coordinated by a thin `PlayerController`.
+- **Choice:** The player character and its full control surface were my main responsibility, and I went for the composition.
+- **Outcome:** It was easier to hand off specific abilities to teammates. Each ability could also plug into the new Input System's action callbacks on its own, without funneling every input through one place.
 
-Beyond that, I supported the combat system and shoot system integration (making sure `PlayerShoot` correctly implemented `IShooter` alongside the enemy-side shooter), wired the player into the Global Event Manager for cross-system communication, and handled scene transitions (`ChangeScene`) so player state persisted correctly across scene loads.
+Beyond that, I supported the integration of the combat and shoot systems, making sure `PlayerShoot` correctly implemented `IShooter` alongside the enemy-side shooter. I wired the player into the Global Event Manager for cross-system communication, and handled scene transitions (`ChangeScene`) so that player state persisted correctly across scene loads.
 
 ### Known limitations
 
-This was built in one month by five people learning as they went, and it shows in a few places:
-- As the original README notes, the project was explicitly scoped as a game-jam-style exercise: some systems favor "get it working" over "get it right," and occasional bugs were an accepted trade-off for hitting the deadline.
-- No formal profiling or performance benchmarking was done — with five programmers and a month, the priority was a playable, feature-complete build over optimization passes.
+Five people built this in one month while learning as they went, and it shows in a few places:
+
+- The project was explicitly scoped as a game-jam-style exercise. Some systems favor "get it working" over "get it right," and occasional bugs were an accepted trade-off for hitting the deadline.
+- We did no formal profiling or performance benchmarking. With five programmers and a month, a playable, feature-complete build took priority over optimization passes.
 
 ## License & credits
 
